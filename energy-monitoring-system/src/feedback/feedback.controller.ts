@@ -37,6 +37,10 @@ import { CurrentUser } from '../auth/decorators/current-user.decorator';
 import type { UserDocument } from '../users/schemas/user.schema';
 import { AuditService } from '../audit/audit.service';
 import { DashboardGateway } from '../dashboard/dashboard.gateway';
+import {
+  TurnstileGuard,
+  TurnstileSkipIfAuthenticated,
+} from '../common/turnstile';
 
 @ApiTags('Feedback')
 @Controller('feedback')
@@ -155,7 +159,8 @@ export class FeedbackController {
   }
 
   @Post()
-  @UseGuards(OptionalJwtAuthGuard, ThrottlerGuard)
+  @UseGuards(OptionalJwtAuthGuard, ThrottlerGuard, TurnstileGuard)
+  @TurnstileSkipIfAuthenticated()
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({
@@ -241,7 +246,8 @@ export class FeedbackController {
   }
 
   @Post(':id/answers')
-  @UseGuards(OptionalJwtAuthGuard, ThrottlerGuard)
+  @UseGuards(OptionalJwtAuthGuard, ThrottlerGuard, TurnstileGuard)
+  @TurnstileSkipIfAuthenticated()
   @Throttle({ default: { limit: 15, ttl: 60000 } })
   @HttpCode(HttpStatus.CREATED)
   @ApiOperation({

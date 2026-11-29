@@ -12,6 +12,7 @@ interface JwtPayload {
   sub: string; // Subject (user ID)
   email: string;
   role: string;
+  tokenVersion?: number;
   iat?: number; // Issued at
   exp?: number; // Expires at
 }
@@ -102,6 +103,16 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
     // User account is inactive (suspended)
     if (!user.isActive) {
       throw new UnauthorizedException('Account is inactive');
+    }
+
+    // Reject tokens issued before an account handover or access-code revocation
+    if (
+      typeof payload.tokenVersion === 'number' &&
+      payload.tokenVersion !== (user.tokenVersion ?? 0)
+    ) {
+      throw new UnauthorizedException(
+        'Session expired after account handover. Please sign in with the new access code.',
+      );
     }
 
     // Return user object (will be attached to request.user)

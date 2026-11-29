@@ -13,6 +13,7 @@ import { LoginDto, AuthResponseDto, AccessCodeLoginDto } from './dto';
 import { AuditService } from '../audit/audit.service';
 import { extractSafeIp } from '../audit/utils/audit-ip.utils';
 import { JwtAuthGuard } from './guards/jwt-auth.guard';
+import { TurnstileGuard } from '../common/turnstile';
 
 /**
  * Authentication Controller
@@ -119,6 +120,7 @@ export class AuthController {
    * }
    */
   @Post('login')
+  @UseGuards(TurnstileGuard)
   @HttpCode(HttpStatus.OK) // Return 200 OK instead of 201 Created
   @Throttle({ auth: { limit: 10, ttl: 900000 } }) // 10 attempts per 15 minutes
   @ApiOperation({
@@ -201,6 +203,7 @@ export class AuthController {
    * Administrator Access Code Login
    */
   @Post('admin/access-code')
+  @UseGuards(TurnstileGuard)
   @HttpCode(HttpStatus.OK)
   @Throttle({ auth: { limit: 5, ttl: 900000 } })
   @ApiOperation({

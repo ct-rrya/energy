@@ -18,10 +18,14 @@ export const authService = {
    */
   login: async (
     credentials: LoginCredentials,
+    turnstileToken?: string,
   ): Promise<ApiResponse<LoginResponse>> => {
     const response = await apiClient.post<ApiResponse<LoginResponse>>(
       AUTH_ENDPOINTS.LOGIN,
       credentials,
+      turnstileToken
+        ? { headers: { 'X-Turnstile-Token': turnstileToken } }
+        : undefined,
     );
     return response.data;
   },
@@ -31,10 +35,14 @@ export const authService = {
    */
   loginWithAccessCode: async (
     credentials: AccessCodeLoginCredentials,
+    turnstileToken?: string,
   ): Promise<ApiResponse<LoginResponse>> => {
     const response = await apiClient.post<ApiResponse<LoginResponse>>(
       AUTH_ENDPOINTS.ADMIN_ACCESS_CODE,
       credentials,
+      turnstileToken
+        ? { headers: { 'X-Turnstile-Token': turnstileToken } }
+        : undefined,
     );
     return response.data;
   },

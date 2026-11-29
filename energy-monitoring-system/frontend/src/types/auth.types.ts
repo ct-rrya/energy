@@ -55,8 +55,11 @@ export interface AuthContextState {
   token: string | null;
   isAuthenticated: boolean;
   isLoading: boolean;
-  login: (credentials: LoginCredentials) => Promise<void>;
-  loginWithAccessCode: (credentials: AccessCodeLoginCredentials) => Promise<User>;
+  login: (credentials: LoginCredentials, turnstileToken?: string) => Promise<void>;
+  loginWithAccessCode: (
+    credentials: AccessCodeLoginCredentials,
+    turnstileToken?: string,
+  ) => Promise<User>;
   logout: () => void;
   switchAdministrator: () => void;
 }

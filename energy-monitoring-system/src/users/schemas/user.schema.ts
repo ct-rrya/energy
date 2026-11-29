@@ -138,6 +138,34 @@ export class User {
   lastActivityAt?: Date;
 
   /**
+   * Session token version — incremented on account handover or code reset
+   * to immediately invalidate previous JWT sessions.
+   */
+  @Prop({
+    type: Number,
+    default: 0,
+  })
+  tokenVersion: number;
+
+  /**
+   * Academic term end date for CODETech officer continuity (default: 8 months).
+   */
+  @Prop({
+    type: Date,
+    required: false,
+  })
+  termEndsAt?: Date;
+
+  /**
+   * Timestamp of the most recent officer handover on this admin slot.
+   */
+  @Prop({
+    type: Date,
+    required: false,
+  })
+  lastHandoverAt?: Date;
+
+  /**
    * Compare plain password with hashed password
    *
    * @param plainPassword - The plain text password to check

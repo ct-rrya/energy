@@ -12,7 +12,9 @@ import {
   Ip,
   Req,
   BadRequestException,
+  ForbiddenException,
   InternalServerErrorException,
+  Optional,
 } from '@nestjs/common';
 import type { Request } from 'express';
 import { JwtService } from '@nestjs/jwt';
@@ -26,6 +28,7 @@ import { RateLimitGuard } from '../common/guards/rate-limit.guard';
 import { AuditService } from '../audit/audit.service';
 import { AUDIT_MODULES, AUDIT_ACTIONS } from '../audit/schemas/audit-log.schema';
 import { extractSafeIp } from '../audit/utils/audit-ip.utils';
+import { TurnstileService } from '../common/turnstile';
 
 /**
  * ChatController
@@ -54,6 +57,7 @@ export class ChatController {
     private readonly sessionManager: SessionManager,
     private readonly auditService: AuditService,
     private readonly jwtService: JwtService,
+    @Optional() private readonly turnstileService?: TurnstileService,
   ) {}
 
   /**
@@ -332,6 +336,17 @@ export class ChatController {
         throw new BadRequestException('Message too long (max 2000 characters)');
       }
 
+      // Require Turnstile verification when creating a new public chat session
+      // (existing server-issued sessions and authenticated admins skip re-verification)
+      if (!adminUser && this.turnstileService?.isEnabled()) {
+        const existingSession = dto.sessionId
+          ? await this.sessionManager.getSession(dto.sessionId)
+          : null;
+        if (!existingSession) {
+          await this.turnstileService.verifyRequest(req);
+        }
+      }
+
       // Get or create session
       const session = await this.sessionManager.getOrCreateSession(
         dto.sessionId,
@@ -434,8 +449,11 @@ export class ChatController {
         error.stack,
       );
 
-      // Re-throw BadRequestException (validation errors)
-      if (error instanceof BadRequestException) {
+      // Re-throw BadRequestException (validation errors) and ForbiddenException (Turnstile verification)
+      if (
+        error instanceof BadRequestException ||
+        error instanceof ForbiddenException
+      ) {
         throw error;
       }
 

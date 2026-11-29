@@ -3,6 +3,7 @@ import {
   ConflictException,
   NotFoundException,
   BadRequestException,
+  ForbiddenException,
   Logger,
   OnModuleInit,
 } from '@nestjs/common';
@@ -35,6 +36,11 @@ import { CreateAdminDto, UpdateAdminStatusDto } from './dto';
  * - Plain access code never stored
  * - All operations audited (caller must log)
  */
+export const MAX_ADMIN_SLOTS = 2;
+export const DEFAULT_TERM_MONTHS = 8;
+const DUE_SOON_DAYS = 30;
+export const INACTIVE_DAYS = 90;
+
 @Injectable()
 export class AdminManagementService implements OnModuleInit {
   private readonly logger = new Logger(AdminManagementService.name);
@@ -46,18 +52,78 @@ export class AdminManagementService implements OnModuleInit {
     private emailService: EmailService,
   ) {}
 
-  /**
-   * On startup, ensure all SUPER_ADMIN accounts are named 'Ecostep Super'
-   */
   async onModuleInit() {
+    // Ensure existing admin slots have a default 8-month termEndsAt baseline
     try {
-      await this.userModel.updateMany(
-        { role: 'SUPER_ADMIN' },
-        { $set: { name: 'Ecostep Super' } },
-      ).exec();
+      const adminsWithoutTerm = await this.userModel
+        .find({
+          role: { $in: ['SYSTEM_ADMIN', 'SUPER_ADMIN', 'admin'] },
+          termEndsAt: { $exists: false },
+        })
+        .exec();
+
+      for (const admin of adminsWithoutTerm) {
+        const baseDate = (admin as any).createdAt
+          ? new Date((admin as any).createdAt)
+          : new Date();
+        admin.termEndsAt = this.addMonths(baseDate, DEFAULT_TERM_MONTHS);
+        await admin.save();
+      }
     } catch (err: any) {
-      this.logger.warn(`Could not sync super admin name: ${err.message}`);
+      this.logger.warn(`Could not initialize admin term dates: ${err.message}`);
     }
+  }
+
+  private addMonths(baseDate: Date, months: number): Date {
+    const next = new Date(baseDate.getTime());
+    next.setMonth(next.getMonth() + months);
+    return next;
+  }
+
+  formatAdminSlot(admin: UserDocument) {
+    const now = new Date();
+    const createdAt = (admin as any).createdAt
+      ? new Date((admin as any).createdAt)
+      : now;
+    const termEndsAt = admin.termEndsAt
+      ? new Date(admin.termEndsAt)
+      : this.addMonths(createdAt, DEFAULT_TERM_MONTHS);
+    const daysUntilTermEnd = Math.ceil(
+      (termEndsAt.getTime() - now.getTime()) / (1000 * 60 * 60 * 24),
+    );
+    const termStatus: 'active' | 'due_soon' | 'overdue' =
+      daysUntilTermEnd < 0
+        ? 'overdue'
+        : daysUntilTermEnd <= DUE_SOON_DAYS
+          ? 'due_soon'
+          : 'active';
+
+    const referenceActivity = admin.lastLoginAt
+      ? new Date(admin.lastLoginAt)
+      : createdAt;
+    const daysSinceActivity = Math.floor(
+      (now.getTime() - referenceActivity.getTime()) / (1000 * 60 * 60 * 24),
+    );
+    const isInactive = daysSinceActivity >= INACTIVE_DAYS;
+
+    return {
+      id: admin._id.toString(),
+      email: admin.email,
+      name: admin.name,
+      role: admin.role,
+      isActive: admin.isActive,
+      lastLoginAt: admin.lastLoginAt || null,
+      lastActivityAt: admin.lastActivityAt || null,
+      termEndsAt: termEndsAt.toISOString(),
+      daysUntilTermEnd,
+      termStatus,
+      daysSinceActivity,
+      isInactive,
+      lastHandoverAt: admin.lastHandoverAt
+        ? new Date(admin.lastHandoverAt).toISOString()
+        : null,
+      createdAt: createdAt.toISOString(),
+    };
   }
 
   /**
@@ -200,12 +266,22 @@ export class AdminManagementService implements OnModuleInit {
    *   // admin: UserDocument (NO access code in response)
    *   // Access code emailed to john@example.com
    */
-  async createAdmin(createAdminDto: CreateAdminDto): Promise<{ admin: UserDocument; emailSent: boolean }> {
-    const { email, name, role } = createAdminDto;
+  async createAdmin(
+    createAdminDto: CreateAdminDto,
+  ): Promise<{ admin: UserDocument; accessCode: string; emailSent: boolean }> {
+    const email = (createAdminDto.email || '').trim().toLowerCase();
+    const name = (createAdminDto.name || '').trim();
+    const role = 'SYSTEM_ADMIN';
 
-    if (role === 'SUPER_ADMIN') {
+    // Enforce strict 2-admin slot limit
+    const currentAdminCount = await this.userModel
+      .countDocuments({
+        role: { $in: ['SYSTEM_ADMIN', 'SUPER_ADMIN', 'admin'] },
+      })
+      .exec();
+    if (currentAdminCount >= MAX_ADMIN_SLOTS) {
       throw new BadRequestException(
-        'A Super Admin cannot create another Super Admin account. Only System Admins can be added.',
+        `Maximum of ${MAX_ADMIN_SLOTS} administrator accounts reached. Use Hand Over Account to transfer an existing slot to an incoming officer.`,
       );
     }
 
@@ -227,7 +303,9 @@ export class AdminManagementService implements OnModuleInit {
     const randomPassword = crypto.randomBytes(32).toString('hex');
     const passwordHash = await this.authService.hashPassword(randomPassword);
 
-    // Create admin user
+    const now = new Date();
+
+    // Create admin user with default 8-month term
     const admin = new this.userModel({
       email,
       name,
@@ -235,6 +313,9 @@ export class AdminManagementService implements OnModuleInit {
       password: passwordHash, // Required by schema, but not used
       accessCodeHash,
       isActive: true,
+      tokenVersion: 0,
+      termEndsAt: this.addMonths(now, DEFAULT_TERM_MONTHS),
+      lastHandoverAt: now,
       lastLoginAt: null,
       lastActivityAt: null,
     });
@@ -250,7 +331,7 @@ export class AdminManagementService implements OnModuleInit {
         accessCode,
         false,
       );
-      
+
       if (emailSent) {
         this.logger.log(
           `Administrator account created and access code emailed to ${email}`,
@@ -267,8 +348,127 @@ export class AdminManagementService implements OnModuleInit {
       emailSent = false;
     }
 
-    // Return admin WITHOUT access code (security requirement)
-    return { admin, emailSent };
+    return { admin, accessCode, emailSent };
+  }
+
+  /**
+   * Hand over / transfer an existing admin slot to an incoming officer:
+   * - Only the slot's owner may hand over their own slot, unless the target
+   *   slot has been inactive for at least 90 days (emergency co-admin takeover).
+   * - Updates name & email on the slot
+   * - Refreshes the 12-character Access Code (old code invalidated immediately)
+   * - Bumps tokenVersion (immediately signs out old browser sessions)
+   * - Resets the 8-month term clock
+   */
+  async handoverAdministrator(
+    id: string,
+    payload: { name: string; email: string; termMonths?: number },
+    requesterId?: string,
+  ): Promise<{
+    admin: UserDocument;
+    accessCode: string;
+    emailSent: boolean;
+    previousOwner: { name: string; email: string };
+  }> {
+    const cleanName = (payload?.name || '').trim();
+    const cleanEmail = (payload?.email || '').trim().toLowerCase();
+    if (cleanName.length < 2) {
+      throw new BadRequestException('Incoming officer name must be at least 2 characters.');
+    }
+    if (!cleanEmail || !cleanEmail.includes('@')) {
+      throw new BadRequestException('Please enter a valid incoming officer email address.');
+    }
+
+    const admin = await this.getAdministratorById(id);
+
+    // Ownership check: only the account owner can hand over unless inactive >= 90 days
+    if (requesterId && admin._id.toString() !== requesterId) {
+      const slotStatus = this.formatAdminSlot(admin);
+      if (!slotStatus.isInactive) {
+        throw new ForbiddenException(
+          `Only the account owner can hand over this slot unless the administrator has been inactive for at least ${INACTIVE_DAYS} days.`,
+        );
+      }
+    }
+
+    // Ensure the new email is not already used by the other admin slot
+    const conflicting = await this.userModel
+      .findOne({ email: cleanEmail, _id: { $ne: admin._id } })
+      .exec();
+    if (conflicting) {
+      throw new ConflictException(
+        'That email is already assigned to the other administrator slot.',
+      );
+    }
+
+    const previousOwner = {
+      name: admin.name,
+      email: admin.email,
+    };
+
+    const termMonths = Math.min(
+      24,
+      Math.max(1, Number(payload.termMonths) || DEFAULT_TERM_MONTHS),
+    );
+    const now = new Date();
+    const accessCode = this.generateAccessCode();
+    const accessCodeHash = await this.authService.hashAccessCode(accessCode);
+
+    admin.name = cleanName;
+    admin.email = cleanEmail;
+    admin.accessCodeHash = accessCodeHash;
+    admin.isActive = true;
+    admin.tokenVersion = (admin.tokenVersion ?? 0) + 1;
+    admin.termEndsAt = this.addMonths(now, termMonths);
+    admin.lastHandoverAt = now;
+    admin.lastLoginAt = undefined;
+    admin.lastActivityAt = undefined;
+
+    await admin.save();
+
+    let emailSent = false;
+    try {
+      emailSent = await this.emailService.sendAccessCodeEmail(
+        cleanEmail,
+        cleanName,
+        accessCode,
+        true,
+      );
+    } catch (error: any) {
+      this.logger.error(
+        `Failed to send handover access code email to ${cleanEmail}: ${error?.message || error}`,
+      );
+      emailSent = false;
+    }
+
+    this.logger.log(
+      `Admin slot ${id} handed over from ${previousOwner.name} (${previousOwner.email}) to ${cleanName} (${cleanEmail})`,
+    );
+
+    return { admin, accessCode, emailSent, previousOwner };
+  }
+
+  /**
+   * Renew an existing admin slot's term by +8 months (when the same officer continues).
+   */
+  async renewAdministratorTerm(
+    id: string,
+    termMonths = DEFAULT_TERM_MONTHS,
+    requesterId?: string,
+  ): Promise<UserDocument> {
+    const admin = await this.getAdministratorById(id);
+    if (requesterId && admin._id.toString() !== requesterId) {
+      const slotStatus = this.formatAdminSlot(admin);
+      if (!slotStatus.isInactive) {
+        throw new ForbiddenException(
+          `Only the account owner can renew this slot unless the administrator has been inactive for at least ${INACTIVE_DAYS} days.`,
+        );
+      }
+    }
+    const safeMonths = Math.min(24, Math.max(1, Number(termMonths) || DEFAULT_TERM_MONTHS));
+    admin.termEndsAt = this.addMonths(new Date(), safeMonths);
+    await admin.save();
+    return admin;
   }
 
   /**

@@ -138,6 +138,7 @@ export class AuthService {
       sub: user._id.toString(), // Subject (user ID)
       email: user.email,
       role: user.role,
+      tokenVersion: user.tokenVersion ?? 0,
     };
 
     const token = this.jwtService.sign(payload);
@@ -289,6 +290,7 @@ export class AuthService {
       name: user.name,
       role: user.role,
       jti: sessionId, // JWT ID (session identifier)
+      tokenVersion: user.tokenVersion ?? 0,
     };
 
     const token = this.jwtService.sign(payload);

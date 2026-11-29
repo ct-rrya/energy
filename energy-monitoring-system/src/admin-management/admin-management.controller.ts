@@ -12,7 +12,11 @@ import {
   HttpStatus,
   BadRequestException,
 } from '@nestjs/common';
-import { AdminManagementService } from './admin-management.service';
+import {
+  AdminManagementService,
+  MAX_ADMIN_SLOTS,
+  DEFAULT_TERM_MONTHS,
+} from './admin-management.service';
 import { AuditService } from '../audit/audit.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -40,7 +44,7 @@ import { CreateAdminDto, UpdateAdminStatusDto } from './dto';
  */
 @Controller('admin-management')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('SUPER_ADMIN') // All endpoints require SUPER_ADMIN
+@Roles('SUPER_ADMIN', 'SYSTEM_ADMIN') // Accessible by universal admin slots
 export class AdminManagementController {
   constructor(
     private readonly adminManagementService: AdminManagementService,
@@ -100,32 +104,13 @@ export class AdminManagementController {
       success: true,
       message: 'Administrators retrieved successfully',
       data: {
-        administrators: administrators.map(admin => {
-          const adminDoc = admin as any; // Mongoose timestamps are not in UserDocument type
-          
-          console.log('[AdminManagement] Mapping admin:', {
-            _id: admin._id,
-            email: admin.email,
-            name: admin.name,
-            role: admin.role,
-            isActive: admin.isActive,
-            createdAt: adminDoc.createdAt,
-            updatedAt: adminDoc.updatedAt,
-          });
-          
-          return {
-            id: admin._id.toString(),
-            email: admin.email,
-            name: admin.role === 'SUPER_ADMIN' ? 'Ecostep Super' : admin.name,
-            role: admin.role,
-            isActive: admin.isActive,
-            lastLoginAt: admin.lastLoginAt ? admin.lastLoginAt.toISOString() : null,
-            lastActivityAt: admin.lastActivityAt ? admin.lastActivityAt.toISOString() : null,
-            createdAt: adminDoc.createdAt ? adminDoc.createdAt.toISOString() : new Date().toISOString(),
-            updatedAt: adminDoc.updatedAt ? adminDoc.updatedAt.toISOString() : new Date().toISOString(),
-          };
-        })
-      }
+        maxSlots: MAX_ADMIN_SLOTS,
+        defaultTermMonths: DEFAULT_TERM_MONTHS,
+        slotsUsed: administrators.length,
+        administrators: administrators.map((admin) =>
+          this.adminManagementService.formatAdminSlot(admin),
+        ),
+      },
     };
 
     console.log('[AdminManagement] Mapped administrators:', result.data.administrators);
@@ -216,7 +201,8 @@ export class AdminManagementController {
       );
     }
     try {
-      const { admin, emailSent } = await this.adminManagementService.createAdmin(createAdminDto);
+      const { admin, emailSent } =
+        await this.adminManagementService.createAdmin(createAdminDto);
 
       // Audit successful creation
       await this.auditService.logSuccess({
@@ -237,23 +223,15 @@ export class AdminManagementController {
         sessionId: req.user.jti,
       });
 
-      // Return appropriate message based on email delivery status
+      // Return appropriate message based on email delivery status (never expose plain accessCode)
       const message = emailSent
-        ? `Administrator created successfully. Access code has been sent to ${admin.email}`
-        : `Administrator created successfully, but email delivery failed. Please provide the access code manually.`;
+        ? `Administrator created successfully. Access code has been emailed directly to ${admin.email}.`
+        : `Administrator created, but email delivery failed. Please check email configuration and retry handover/reset.`;
 
       return {
         message,
-        administrator: {
-          id: admin._id.toString(),
-          email: admin.email,
-          name: admin.name,
-          role: admin.role,
-          isActive: admin.isActive,
-          createdAt: (admin as any).createdAt,
-        },
+        administrator: this.adminManagementService.formatAdminSlot(admin),
         emailSent,
-        // NO accessCode in response - security requirement!
       };
     } catch (error) {
       // Audit failed creation
@@ -276,6 +254,99 @@ export class AdminManagementController {
 
       throw error;
     }
+  }
+
+  /**
+   * Hand Over / Transfer an existing admin slot to an incoming officer
+   * POST /admin-management/administrators/:id/handover
+   */
+  @Post('administrators/:id/handover')
+  @HttpCode(HttpStatus.OK)
+  async handoverAdministrator(
+    @Param('id') id: string,
+    @Body() body: { name: string; email: string; termMonths?: number },
+    @Req() req: any,
+  ) {
+    const { admin, emailSent, previousOwner } =
+      await this.adminManagementService.handoverAdministrator(
+        id,
+        body,
+        req.user._id.toString(),
+      );
+
+    await this.auditService.logSuccess({
+      administratorId: req.user._id.toString(),
+      administratorName: req.user.name || 'Unknown',
+      administratorRole: req.user.role,
+      action: 'HANDOVER_ADMIN_ACCOUNT',
+      target: admin._id.toString(),
+      targetType: 'user',
+      details: {
+        previousName: previousOwner.name,
+        previousEmail: previousOwner.email,
+        incomingName: admin.name,
+        incomingEmail: admin.email,
+        termEndsAt: admin.termEndsAt,
+        emailSent,
+      },
+      ipAddress: req.ip,
+      userAgent: req.headers['user-agent'],
+      sessionId: req.user.jti,
+    });
+
+    const message = emailSent
+      ? `Account handed over to ${admin.name}. A fresh access code was emailed directly to ${admin.email}.`
+      : `Account handed over to ${admin.name}, but email delivery failed. Please verify Resend email settings and resend via handover/reset.`;
+
+    // Security: NEVER return plain accessCode to the outgoing/initiating admin
+    return {
+      success: true,
+      message,
+      administrator: this.adminManagementService.formatAdminSlot(admin),
+      emailSent,
+      previousOwner,
+    };
+  }
+
+  /**
+   * Renew an admin slot's 8-month term (for continuing officers)
+   * POST /admin-management/administrators/:id/renew-term
+   */
+  @Post('administrators/:id/renew-term')
+  @HttpCode(HttpStatus.OK)
+  async renewAdministratorTerm(
+    @Param('id') id: string,
+    @Body() body: { termMonths?: number },
+    @Req() req: any,
+  ) {
+    const admin = await this.adminManagementService.renewAdministratorTerm(
+      id,
+      body?.termMonths,
+      req.user._id.toString(),
+    );
+
+    await this.auditService.logSuccess({
+      administratorId: req.user._id.toString(),
+      administratorName: req.user.name || 'Unknown',
+      administratorRole: req.user.role,
+      action: 'RENEW_ADMIN_TERM',
+      target: admin._id.toString(),
+      targetType: 'user',
+      details: {
+        adminName: admin.name,
+        adminEmail: admin.email,
+        termEndsAt: admin.termEndsAt,
+      },
+      ipAddress: req.ip,
+      userAgent: req.headers['user-agent'],
+      sessionId: req.user.jti,
+    });
+
+    return {
+      success: true,
+      message: `Term renewed for ${admin.name} (+${body?.termMonths || DEFAULT_TERM_MONTHS} months).`,
+      administrator: this.adminManagementService.formatAdminSlot(admin),
+    };
   }
 
   /**

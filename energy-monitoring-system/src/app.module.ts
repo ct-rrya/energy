@@ -36,6 +36,8 @@ import { ChatModule } from './chat/chat.module';
 import { MilestonesModule } from './milestones/milestones.module';
 import { FeedbackModule } from './feedback/feedback.module';
 import { MaintenanceModule } from './maintenance/maintenance.module';
+import { AdminManagementModule } from './admin-management/admin-management.module';
+import { TurnstileModule } from './common/turnstile';
 
 /**
  * Root Application Module
@@ -146,6 +148,12 @@ import { MaintenanceModule } from './maintenance/maintenance.module';
 
     // Maintenance Mode & Hardware Pause Control
     MaintenanceModule,
+
+    // Admin Accounts & 8-Month Handover (2-Slot Cap)
+    AdminManagementModule,
+
+    // Global Cloudflare Turnstile bot protection
+    TurnstileModule,
   ],
   controllers: [AppController],
   providers: [

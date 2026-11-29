@@ -79,7 +79,7 @@ async function bootstrap() {
     allowedOrigins.push(productionUrl);
   }
 
-  // In development, allow all origins for mobile app testing
+  // In development, allow all origins for local testing
   // In production, restrict to specific domains
   const isDevelopment = configService.get<string>('app.nodeEnv') === 'development';
   
@@ -96,7 +96,9 @@ async function bootstrap() {
       'x-visitor-id',
       'X-Visitor-Name',
       'x-visitor-name',
-    ], // ✅ Include Authorization, Guest Session, and Visitor Identity headers
+      'X-Turnstile-Token',
+      'x-turnstile-token',
+    ], // ✅ Include Authorization, Guest Session, Visitor Identity, and Turnstile headers
     credentials: true, // ✅ Enable credentials
     maxAge: 3600,
   });

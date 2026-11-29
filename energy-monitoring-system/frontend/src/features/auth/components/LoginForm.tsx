@@ -1,10 +1,15 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate } from 'react-router-dom';
 import { AxiosError } from 'axios';
 import { Input } from '@/components/ui/Input';
 import { Button } from '@/components/ui/Button';
+import {
+  TurnstileWidget,
+  isTurnstileEnabled,
+  type TurnstileWidgetHandle,
+} from '@/components/common/TurnstileWidget';
 import { useAuth } from '@/contexts/AuthContext';
 import { loginSchema, type LoginFormData } from '@/lib/validators';
 import { showToast } from '@/components/common/Toast';
@@ -19,6 +24,9 @@ export function LoginForm() {
   const navigate = useNavigate();
   const { login } = useAuth();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
+  const requiresTurnstile = isTurnstileEnabled();
 
   const {
     register,
@@ -33,11 +41,16 @@ export function LoginForm() {
    * Handle form submission
    */
   const onSubmit = async (data: LoginFormData) => {
+    if (requiresTurnstile && !turnstileToken) {
+      showToast('Please complete the human verification check first.', 'error');
+      return;
+    }
+
     try {
       setIsSubmitting(true);
       
       // Call login function from AuthContext
-      await login(data);
+      await login(data, turnstileToken || undefined);
 
       // Show success message
       showToast('Login successful! Welcome back.', 'success');
@@ -46,6 +59,8 @@ export function LoginForm() {
       navigate(ROUTES.DASHBOARD);
     } catch (error) {
       console.error('Login error:', error);
+      setTurnstileToken('');
+      turnstileRef.current?.reset();
       
       // Handle different error types
       if (error instanceof AxiosError) {
@@ -132,6 +147,21 @@ export function LoginForm() {
         </button>
       </div>
 
+      {/* Cloudflare Turnstile */}
+      {requiresTurnstile && (
+        <div className="pt-1 flex justify-center">
+          <TurnstileWidget
+            ref={turnstileRef}
+            theme="auto"
+            appearance="always"
+            action="admin_login"
+            onVerify={setTurnstileToken}
+            onExpire={() => setTurnstileToken('')}
+            onError={() => setTurnstileToken('')}
+          />
+        </div>
+      )}
+
       {/* Submit Button - More prominent */}
       <div className="pt-2">
         <Button
@@ -140,7 +170,7 @@ export function LoginForm() {
           size="lg"
           fullWidth
           isLoading={isSubmitting}
-          disabled={isSubmitting}
+          disabled={isSubmitting || (requiresTurnstile && !turnstileToken)}
         >
           {isSubmitting ? 'Signing in...' : 'Sign In'}
         </Button>

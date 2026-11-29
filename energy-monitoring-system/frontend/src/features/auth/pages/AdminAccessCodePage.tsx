@@ -5,6 +5,11 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useTheme } from '@/contexts/ThemeContext';
 import { ROUTES } from '@/routes/routes.config';
 import { EcoStepBrandLockup } from '@/components/common/EcoStepLogo';
+import {
+  TurnstileWidget,
+  isTurnstileEnabled,
+  type TurnstileWidgetHandle,
+} from '@/components/common/TurnstileWidget';
 
 /**
  * Admin Access Code Login Page
@@ -42,6 +47,9 @@ export default function AdminAccessCodePage() {
   const [codeParts, setCodeParts] = useState(['', '', '', '']);
   const [error, setError] = useState<string>('');
   const [isLoading, setIsLoading] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
+  const requiresTurnstile = isTurnstileEnabled();
 
   // Refs for input boxes
   const inputRefs = [
@@ -139,14 +147,21 @@ export default function AdminAccessCodePage() {
       return;
     }
 
+    if (requiresTurnstile && !turnstileToken) {
+      setError('Please complete the human verification check before continuing.');
+      return;
+    }
+
     setIsLoading(true);
     setError('');
 
     try {
-      await loginWithAccessCode({ accessCode });
+      await loginWithAccessCode({ accessCode }, turnstileToken || undefined);
       navigate(ROUTES.DASHBOARD, { replace: true });
     } catch (err: any) {
       console.error('Access code login failed:', err);
+      setTurnstileToken('');
+      turnstileRef.current?.reset();
       setError(
         err.response?.data?.message ||
           'Invalid access code. Please try again.',
@@ -275,10 +290,29 @@ export default function AdminAccessCodePage() {
               </div>
             )}
 
+            {/* Cloudflare Turnstile */}
+            {requiresTurnstile && (
+              <div className="flex justify-center">
+                <TurnstileWidget
+                  ref={turnstileRef}
+                  theme={theme === 'dark' ? 'dark' : 'light'}
+                  appearance="always"
+                  action="admin_access_code"
+                  onVerify={setTurnstileToken}
+                  onExpire={() => setTurnstileToken('')}
+                  onError={() => setTurnstileToken('')}
+                />
+              </div>
+            )}
+
             {/* Submit Button */}
             <button
               type="submit"
-              disabled={isLoading || codeParts.join('').length !== 12}
+              disabled={
+                isLoading ||
+                codeParts.join('').length !== 12 ||
+                (requiresTurnstile && !turnstileToken)
+              }
               className="w-full font-semibold py-3.5 px-4 rounded-xl transition-all duration-200 flex items-center justify-center gap-2"
               style={{
                 backgroundColor: (isLoading || codeParts.join('').length !== 12) 

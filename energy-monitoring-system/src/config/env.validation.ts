@@ -40,4 +40,9 @@ export const envValidationSchema = Joi.object({
   // Notifications
   ENABLE_NOTIFICATIONS: Joi.boolean().default(false),
   NOTIFICATION_THRESHOLD_POWER: Joi.number().default(100),
+
+  // Cloudflare Turnstile (Bot Protection)
+  TURNSTILE_ENABLED: Joi.boolean().default(false),
+  TURNSTILE_SECRET_KEY: Joi.string().optional().allow(''),
+  TURNSTILE_ALLOWED_HOSTNAMES: Joi.string().optional().allow(''),
 });

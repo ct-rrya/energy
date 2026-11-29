@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
@@ -27,6 +27,11 @@ import { useHardwareStatus } from '@/contexts/HardwareStatusContext';
 import { useSocket } from '@/contexts/SocketContext';
 import { DashboardHeader } from '@/features/dashboard/components/DashboardHeader';
 import { Dialog } from '@/components/ui/Dialog';
+import {
+  TurnstileWidget,
+  isTurnstileEnabled,
+  type TurnstileWidgetHandle,
+} from '@/components/common/TurnstileWidget';
 import { ROUTES } from '@/routes/routes.config';
 import {
   feedbackService,
@@ -94,6 +99,9 @@ export function FeedbackPage() {
   const [hoverRating, setHoverRating] = useState<number>(0);
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
+  const turnstileRef = useRef<TurnstileWidgetHandle>(null);
+  const requiresTurnstile = !isAdmin && isTurnstileEnabled();
   const [submitNotice, setSubmitNotice] = useState<{
     type: 'success' | 'error';
     text: string;
@@ -149,12 +157,19 @@ export function FeedbackPage() {
   });
 
   const createMutation = useMutation({
-    mutationFn: (payload: Parameters<typeof feedbackService.createFeedback>[0]) =>
-      feedbackService.createFeedback(payload),
+    mutationFn: ({
+      payload,
+      token,
+    }: {
+      payload: Parameters<typeof feedbackService.createFeedback>[0];
+      token?: string;
+    }) => feedbackService.createFeedback(payload, token),
     onSuccess: () => {
       setTitle('');
       setMessage('');
       setRating(0);
+      setTurnstileToken('');
+      turnstileRef.current?.reset();
       setSubmitNotice(null);
       setComposerOpen(false);
       setActiveTab('newest');
@@ -162,6 +177,8 @@ export function FeedbackPage() {
       void queryClient.invalidateQueries({ queryKey: ['feedback'] });
     },
     onError: (err: any) => {
+      setTurnstileToken('');
+      turnstileRef.current?.reset();
       const msg =
         err?.response?.data?.message ||
         'Could not post feedback right now. Please try again in a moment.';
@@ -192,14 +209,24 @@ export function FeedbackPage() {
       });
       return;
     }
+    if (requiresTurnstile && !turnstileToken) {
+      setSubmitNotice({
+        type: 'error',
+        text: 'Please complete the human verification check before posting.',
+      });
+      return;
+    }
 
     createMutation.mutate({
-      title: trimmedTitle,
-      authorName: activeAuthorName,
-      category,
-      rating: category === 'review' && rating > 0 ? rating : undefined,
-      message: trimmedMessage,
-      website: honeypot || undefined,
+      payload: {
+        title: trimmedTitle,
+        authorName: activeAuthorName,
+        category,
+        rating: category === 'review' && rating > 0 ? rating : undefined,
+        message: trimmedMessage,
+        website: honeypot || undefined,
+      },
+      token: turnstileToken || undefined,
     });
   };
 
@@ -667,6 +694,20 @@ export function FeedbackPage() {
             style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
           />
 
+          {requiresTurnstile && composerOpen && (
+            <div className="pt-1">
+              <TurnstileWidget
+                ref={turnstileRef}
+                theme={isDark ? 'dark' : 'light'}
+                appearance="always"
+                action="feedback_create"
+                onVerify={setTurnstileToken}
+                onExpire={() => setTurnstileToken('')}
+                onError={() => setTurnstileToken('')}
+              />
+            </div>
+          )}
+
           <div className="flex items-center justify-between gap-2 pt-2">
             {!isAdmin && quota && !quota.isUnlimited ? (
               <span className="text-[11px] text-[var(--mu)] tabular-nums">
@@ -690,6 +731,7 @@ export function FeedbackPage() {
                   createMutation.isPending ||
                   title.trim().length < 3 ||
                   message.trim().length < 3 ||
+                  (requiresTurnstile && !turnstileToken) ||
                   Boolean(!isAdmin && quota && !quota.isUnlimited && quota.postsRemaining <= 0)
                 }
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-semibold text-xs transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer hover:opacity-90"

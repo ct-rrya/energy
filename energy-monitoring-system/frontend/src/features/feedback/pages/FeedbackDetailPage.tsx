@@ -29,6 +29,11 @@ import { useTheme } from '@/contexts/ThemeContext';
 import { useSocket } from '@/contexts/SocketContext';
 import { ROUTES } from '@/routes/routes.config';
 import {
+  TurnstileWidget,
+  isTurnstileEnabled,
+  type TurnstileWidgetHandle,
+} from '@/components/common/TurnstileWidget';
+import {
   feedbackService,
   type FeedbackAnswer,
   type FeedbackCategory,
@@ -183,6 +188,11 @@ export function FeedbackDetailPage() {
   const [replyBody, setReplyBody] = useState('');
   const [replyError, setReplyError] = useState<string | null>(null);
   const [honeypot, setHoneypot] = useState('');
+  const [answerTurnstileToken, setAnswerTurnstileToken] = useState('');
+  const [replyTurnstileToken, setReplyTurnstileToken] = useState('');
+  const answerTurnstileRef = useRef<TurnstileWidgetHandle>(null);
+  const replyTurnstileRef = useRef<TurnstileWidgetHandle>(null);
+  const requiresTurnstile = !isAdmin && isTurnstileEnabled();
   const [collapsedThreads, setCollapsedThreads] = useState<Record<string, boolean>>({});
   const [confirmDeletePost, setConfirmDeletePost] = useState(false);
   const countedViewForIdRef = useRef<string | null>(null);
@@ -231,21 +241,33 @@ export function FeedbackDetailPage() {
   });
 
   const addAnswerMutation = useMutation({
-    mutationFn: (payload: { body: string; parentAnswerId?: string }) =>
-      feedbackService.createFeedbackAnswer(id!, {
-        body: payload.body,
-        authorName: activeAuthorName,
-        ...(payload.parentAnswerId ? { parentAnswerId: payload.parentAnswerId } : {}),
-        ...(honeypot ? { website: honeypot } : {}),
-      }),
+    mutationFn: (payload: {
+      body: string;
+      parentAnswerId?: string;
+      turnstileToken?: string;
+    }) =>
+      feedbackService.createFeedbackAnswer(
+        id!,
+        {
+          body: payload.body,
+          authorName: activeAuthorName,
+          ...(payload.parentAnswerId ? { parentAnswerId: payload.parentAnswerId } : {}),
+          ...(honeypot ? { website: honeypot } : {}),
+        },
+        payload.turnstileToken,
+      ),
     onSuccess: (updated, variables) => {
       if (variables.parentAnswerId) {
         setReplyBody('');
         setReplyError(null);
+        setReplyTurnstileToken('');
+        replyTurnstileRef.current?.reset();
         setReplyingToId(null);
       } else {
         setAnswerBody('');
         setAnswerError(null);
+        setAnswerTurnstileToken('');
+        answerTurnstileRef.current?.reset();
       }
       queryClient.setQueryData(detailQueryKey, updated);
       void queryClient.invalidateQueries({ queryKey: ['feedback'] });
@@ -255,8 +277,12 @@ export function FeedbackDetailPage() {
         err?.response?.data?.message || 'Could not post your reply. Please try again.';
       const text = Array.isArray(msg) ? msg.join(', ') : String(msg);
       if (variables.parentAnswerId) {
+        setReplyTurnstileToken('');
+        replyTurnstileRef.current?.reset();
         setReplyError(text);
       } else {
+        setAnswerTurnstileToken('');
+        answerTurnstileRef.current?.reset();
         setAnswerError(text);
       }
     },
@@ -313,7 +339,14 @@ export function FeedbackDetailPage() {
       setAnswerError('Please write at least 2 characters for your answer.');
       return;
     }
-    addAnswerMutation.mutate({ body: trimmed });
+    if (requiresTurnstile && !answerTurnstileToken) {
+      setAnswerError('Please complete the human verification check before posting.');
+      return;
+    }
+    addAnswerMutation.mutate({
+      body: trimmed,
+      turnstileToken: answerTurnstileToken || undefined,
+    });
   };
 
   const handleReplySubmit = (e: React.FormEvent, parentAnswerId: string) => {
@@ -324,7 +357,15 @@ export function FeedbackDetailPage() {
       setReplyError('Please write at least 2 characters for your reply.');
       return;
     }
-    addAnswerMutation.mutate({ body: trimmed, parentAnswerId });
+    if (requiresTurnstile && !replyTurnstileToken) {
+      setReplyError('Please complete the human verification check before replying.');
+      return;
+    }
+    addAnswerMutation.mutate({
+      body: trimmed,
+      parentAnswerId,
+      turnstileToken: replyTurnstileToken || undefined,
+    });
   };
 
   const toggleThreadCollapse = (answerId: string) => {
@@ -747,12 +788,25 @@ export function FeedbackDetailPage() {
                             {replyError && (
                               <p className="text-xs text-red-400 m-0">{replyError}</p>
                             )}
+                            {requiresTurnstile && (
+                              <TurnstileWidget
+                                ref={replyTurnstileRef}
+                                theme={isDark ? 'dark' : 'light'}
+                                appearance="always"
+                                size="compact"
+                                action="feedback_reply"
+                                onVerify={setReplyTurnstileToken}
+                                onExpire={() => setReplyTurnstileToken('')}
+                                onError={() => setReplyTurnstileToken('')}
+                              />
+                            )}
                             <div className="flex items-center justify-end gap-2">
                               <button
                                 type="button"
                                 onClick={() => {
                                   setReplyingToId(null);
                                   setReplyError(null);
+                                  setReplyTurnstileToken('');
                                 }}
                                 className="px-3 py-1 rounded-lg text-xs font-medium text-[var(--mu)] hover:text-[var(--t)] cursor-pointer"
                               >
@@ -760,7 +814,11 @@ export function FeedbackDetailPage() {
                               </button>
                               <button
                                 type="submit"
-                                disabled={addAnswerMutation.isPending || replyBody.trim().length < 2}
+                                disabled={
+                                  addAnswerMutation.isPending ||
+                                  replyBody.trim().length < 2 ||
+                                  (requiresTurnstile && !replyTurnstileToken)
+                                }
                                 className="inline-flex items-center gap-1 px-3 py-1 rounded-lg text-xs font-semibold disabled:opacity-50 cursor-pointer hover:opacity-90"
                                 style={{ backgroundColor: '#19D46A', color: '#0D1B14' }}
                               >
@@ -856,13 +914,29 @@ export function FeedbackDetailPage() {
             </div>
           )}
 
+          {requiresTurnstile && (
+            <TurnstileWidget
+              ref={answerTurnstileRef}
+              theme={isDark ? 'dark' : 'light'}
+              appearance="always"
+              action="feedback_answer"
+              onVerify={setAnswerTurnstileToken}
+              onExpire={() => setAnswerTurnstileToken('')}
+              onError={() => setAnswerTurnstileToken('')}
+            />
+          )}
+
           <div className="flex items-center justify-between">
             <span className="text-[11px] text-[var(--mu)] tabular-nums">
               {answerBody.length}/2000
             </span>
             <button
               type="submit"
-              disabled={addAnswerMutation.isPending || answerBody.trim().length < 2}
+              disabled={
+                addAnswerMutation.isPending ||
+                answerBody.trim().length < 2 ||
+                (requiresTurnstile && !answerTurnstileToken)
+              }
               className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer hover:opacity-90"
               style={{ backgroundColor: '#19D46A', color: '#0D1B14' }}
             >

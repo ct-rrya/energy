@@ -18,8 +18,9 @@ interface UseChatReturn {
   messages: ChatMessage[];
   isLoading: boolean;
   error: string | null;
-  sendMessage: (text: string) => Promise<void>;
-  retryLastMessage: () => Promise<void>;
+  hasSession: boolean;
+  sendMessage: (text: string, turnstileToken?: string) => Promise<void>;
+  retryLastMessage: (turnstileToken?: string) => Promise<void>;
   clearChat: () => void;
 }
 
@@ -40,8 +41,11 @@ export function useChat(): UseChatReturn {
   const sessionIdRef = useRef<string | null>(
     sessionStorage.getItem(SESSION_ID_KEY)
   );
+  const [hasSession, setHasSession] = useState<boolean>(
+    Boolean(sessionIdRef.current)
+  );
 
-  const sendMessage = useCallback(async (text: string) => {
+  const sendMessage = useCallback(async (text: string, turnstileToken?: string) => {
     const trimmedText = text.trim();
     if (!trimmedText) return;
 
@@ -72,13 +76,15 @@ export function useChat(): UseChatReturn {
     try {
       const response = await api.chat.sendMessage(
         trimmedText,
-        sessionIdRef.current || undefined
+        sessionIdRef.current || undefined,
+        turnstileToken
       );
 
       // Store sessionId for continuity
       if (response.sessionId) {
         sessionIdRef.current = response.sessionId;
         sessionStorage.setItem(SESSION_ID_KEY, response.sessionId);
+        setHasSession(true);
       }
 
       // Add bot response
@@ -96,6 +102,11 @@ export function useChat(): UseChatReturn {
       // Check for specific error patterns
       if (errorMessage.includes('Too many messages')) {
         setError('Too many messages, try again in a moment.');
+      } else if (errorMessage.toLowerCase().includes('human verification')) {
+        sessionIdRef.current = null;
+        sessionStorage.removeItem(SESSION_ID_KEY);
+        setHasSession(false);
+        setError(errorMessage);
       } else if (errorMessage.includes('Failed to connect') || errorMessage.includes("couldn't reach")) {
         setError("I couldn't reach EcoStep right now. Check your connection and try again.");
       } else {
@@ -106,9 +117,9 @@ export function useChat(): UseChatReturn {
     }
   }, []);
 
-  const retryLastMessage = useCallback(async () => {
+  const retryLastMessage = useCallback(async (turnstileToken?: string) => {
     if (lastUserMessageRef.current) {
-      await sendMessage(lastUserMessageRef.current);
+      await sendMessage(lastUserMessageRef.current, turnstileToken);
     }
   }, [sendMessage]);
 
@@ -116,12 +127,16 @@ export function useChat(): UseChatReturn {
     setMessages([INITIAL_GREETING]);
     setError(null);
     setIsLoading(false);
+    sessionIdRef.current = null;
+    sessionStorage.removeItem(SESSION_ID_KEY);
+    setHasSession(false);
   }, []);
 
   return {
     messages,
     isLoading,
     error,
+    hasSession,
     sendMessage,
     retryLastMessage,
     clearChat,

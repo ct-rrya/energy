@@ -7,6 +7,8 @@
  * Requirements: 4.10, 5.11, 11.10, 15.4
  */
 
+import { STORAGE_KEYS } from './constants';
+
 /**
  * Request DTO for sending chat messages
  */
@@ -70,7 +72,10 @@ const getApiBaseUrl = (): string => {
  * Get authentication token from localStorage
  */
 const getAuthToken = (): string | null => {
-  return localStorage.getItem('accessToken');
+  return (
+    localStorage.getItem(STORAGE_KEYS.AUTH_TOKEN) ||
+    localStorage.getItem('accessToken')
+  );
 };
 
 /**
@@ -89,7 +94,11 @@ export const chat = {
    * 
    * Requirements: 4.10
    */
-  async sendMessage(message: string, sessionId?: string): Promise<ChatResponseDto> {
+  async sendMessage(
+    message: string,
+    sessionId?: string,
+    turnstileToken?: string,
+  ): Promise<ChatResponseDto> {
     const baseUrl = getApiBaseUrl();
     const endpoint = `${baseUrl}/chat`;
     const token = getAuthToken();
@@ -102,6 +111,10 @@ export const chat = {
       // Add authorization header if token exists
       if (token) {
         headers['Authorization'] = `Bearer ${token}`;
+      }
+
+      if (turnstileToken) {
+        headers['X-Turnstile-Token'] = turnstileToken;
       }
 
       // Add guest player session token if active

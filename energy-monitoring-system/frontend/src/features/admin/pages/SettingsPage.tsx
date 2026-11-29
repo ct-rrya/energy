@@ -9,6 +9,7 @@ import { showToast } from '@/components/common/Toast';
 import { Bluetooth, Award, ArrowRight, BellRing, RefreshCw } from 'lucide-react';
 import { EcoStepBleButton } from '@/features/ble';
 import { MaintenanceControlPanel } from '../components/MaintenanceControlPanel';
+import { AdminHandoverPanel } from '../components/AdminHandoverPanel';
 import { ROUTES } from '@/routes/routes.config';
 
 interface HealthStatus {
@@ -180,7 +181,10 @@ export function SettingsPage() {
         {/* 0. Maintenance Mode & Hardware Pause */}
         <MaintenanceControlPanel />
 
-        {/* 1. Automated Tile Health Alerts */}
+        {/* 1. Admin Continuity & 8-Month Handover (2 Slots) */}
+        <AdminHandoverPanel />
+
+        {/* 2. Automated Tile Health Alerts */}
         <section className="py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wider text-[var(--acc)] mb-1">

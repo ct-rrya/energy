@@ -91,32 +91,41 @@ export function AuthProvider({ children }: AuthProviderProps) {
   /**
    * Login function
    */
-  const login = useCallback(async (credentials: LoginCredentials) => {
-    try {
-      const response = await authService.login(credentials);
-      const { token: newToken, user: newUser } = response.data;
+  const login = useCallback(
+    async (credentials: LoginCredentials, turnstileToken?: string) => {
+      try {
+        const response = await authService.login(credentials, turnstileToken);
+        const { token: newToken, user: newUser } = response.data;
 
-      // Store in localStorage
-      localStorage.setItem(STORAGE_KEYS.AUTH_TOKEN, newToken);
-      localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(newUser));
+        // Store in localStorage
+        localStorage.setItem(STORAGE_KEYS.AUTH_TOKEN, newToken);
+        localStorage.setItem(STORAGE_KEYS.AUTH_USER, JSON.stringify(newUser));
 
-      // Update state
-      setToken(newToken);
-      setUser(newUser);
-    } catch (error) {
-      console.error('Login error:', error);
-      // Re-throw error for component to handle
-      throw error;
-    }
-  }, []);
+        // Update state
+        setToken(newToken);
+        setUser(newUser);
+      } catch (error) {
+        console.error('Login error:', error);
+        // Re-throw error for component to handle
+        throw error;
+      }
+    },
+    [],
+  );
 
   /**
    * Login with access code (administrator)
    */
   const loginWithAccessCode = useCallback(
-    async (credentials: AccessCodeLoginCredentials): Promise<User> => {
+    async (
+      credentials: AccessCodeLoginCredentials,
+      turnstileToken?: string,
+    ): Promise<User> => {
       try {
-        const response = await authService.loginWithAccessCode(credentials);
+        const response = await authService.loginWithAccessCode(
+          credentials,
+          turnstileToken,
+        );
         const { token: newToken, user: newUser } = response.data;
 
         const normalized = normalizeUser(newUser);

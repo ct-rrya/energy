@@ -21,6 +21,11 @@ import {
   subscribeChatAlertsPref,
 } from '../chatNotifications';
 import { showToast } from '@/components/common/Toast';
+import {
+  TurnstileWidget,
+  isTurnstileEnabled,
+  type TurnstileWidgetHandle,
+} from '@/components/common/TurnstileWidget';
 import { ChatHeader } from './ChatHeader';
 import { MessageList } from './MessageList';
 import { AdminChatView } from './AdminChatView';
@@ -109,7 +114,40 @@ export function ChatPanel({
   const isPanelVisible = isMobile ? isMobileOpen : !isCollapsed;
   const isViewingVisitorAdminChat = !isAdmin && activeMode === 'admin' && isPanelVisible;
 
-  const { messages, isLoading, error, sendMessage, retryLastMessage, clearChat } = useChat();
+  const {
+    messages,
+    isLoading,
+    error,
+    hasSession,
+    sendMessage,
+    retryLastMessage,
+    clearChat,
+  } = useChat();
+  const [chatTurnstileToken, setChatTurnstileToken] = useState('');
+  const chatTurnstileRef = useRef<TurnstileWidgetHandle>(null);
+  const needsChatTurnstile =
+    !isAdmin && !hasSession && isTurnstileEnabled() && isPanelVisible && activeMode === 'bot';
+
+  const handleSendBotMessage = useCallback(
+    async (text: string) => {
+      const tokenToSend = !isAdmin && !hasSession ? chatTurnstileToken || undefined : undefined;
+      await sendMessage(text, tokenToSend);
+      if (tokenToSend) {
+        setChatTurnstileToken('');
+        chatTurnstileRef.current?.reset();
+      }
+    },
+    [isAdmin, hasSession, chatTurnstileToken, sendMessage],
+  );
+
+  const handleRetryBotMessage = useCallback(async () => {
+    const tokenToSend = !isAdmin && !hasSession ? chatTurnstileToken || undefined : undefined;
+    await retryLastMessage(tokenToSend);
+    if (tokenToSend) {
+      setChatTurnstileToken('');
+      chatTurnstileRef.current?.reset();
+    }
+  }, [isAdmin, hasSession, chatTurnstileToken, retryLastMessage]);
   const adminChat = useAdminChat(isViewingVisitorAdminChat, !isAdmin);
 
   const { data: adminInboxMeta } = useQuery({
@@ -416,7 +454,7 @@ export function ChatPanel({
               <MessageList
                 messages={messages}
                 isLoading={isLoading}
-                onSuggestionClick={sendMessage}
+                onSuggestionClick={handleSendBotMessage}
               />
 
               {error && (
@@ -424,7 +462,7 @@ export function ChatPanel({
                   <p>{error}</p>
                   <button
                     className="chat-error-retry"
-                    onClick={retryLastMessage}
+                    onClick={handleRetryBotMessage}
                     type="button"
                   >
                     Retry
@@ -432,7 +470,22 @@ export function ChatPanel({
                 </div>
               )}
 
-              <ChatInput onSend={sendMessage} disabled={isLoading} />
+              {needsChatTurnstile && (
+                <div className="px-3 pt-1 flex justify-center">
+                  <TurnstileWidget
+                    ref={chatTurnstileRef}
+                    theme="auto"
+                    appearance="interaction-only"
+                    size="compact"
+                    action="chat_session"
+                    onVerify={setChatTurnstileToken}
+                    onExpire={() => setChatTurnstileToken('')}
+                    onError={() => setChatTurnstileToken('')}
+                  />
+                </div>
+              )}
+
+              <ChatInput onSend={handleSendBotMessage} disabled={isLoading} />
             </>
           ) : isAdmin ? (
             <AdminQuickInboxView onActiveVisitorChange={setActiveInboxVisitorId} />

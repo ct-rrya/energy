@@ -140,14 +140,19 @@ export const getFeedbackQuota = async (): Promise<FeedbackQuotaStatus> => {
 
 export const createFeedback = async (
   payload: CreateFeedbackPayload,
+  turnstileToken?: string,
 ): Promise<FeedbackItem> => {
   const voterId = getFeedbackVoterId();
+  const headers: Record<string, string> = { 'X-Visitor-Id': voterId };
+  if (turnstileToken) {
+    headers['X-Turnstile-Token'] = turnstileToken;
+  }
   const response = await apiClient.post<{ data: FeedbackItem }>(
     '/feedback',
     payload,
     {
       params: { voterId },
-      headers: { 'X-Visitor-Id': voterId },
+      headers,
     },
   );
   return response.data.data;
@@ -171,14 +176,19 @@ export const toggleFeedbackUpvote = async (id: string): Promise<FeedbackItem> =>
 export const createFeedbackAnswer = async (
   id: string,
   payload: { body: string; authorName?: string; parentAnswerId?: string; website?: string },
+  turnstileToken?: string,
 ): Promise<FeedbackItem> => {
   const voterId = getFeedbackVoterId();
+  const headers: Record<string, string> = { 'X-Visitor-Id': voterId };
+  if (turnstileToken) {
+    headers['X-Turnstile-Token'] = turnstileToken;
+  }
   const response = await apiClient.post<{ data: FeedbackItem }>(
     `/feedback/${id}/answers`,
     payload,
     {
       params: { voterId },
-      headers: { 'X-Visitor-Id': voterId },
+      headers,
     },
   );
   return response.data.data;
