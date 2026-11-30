@@ -197,7 +197,8 @@ export const BleProvider: React.FC<{ children: React.ReactNode }> = ({ children 
                   source: 'ble',
                   reading: {
                     power: payload.power,
-                    voltage: payload.voltage,
+                    voltage: payload.stepV ?? payload.voltage,
+                    capacitorVoltage: payload.voltage,
                     current: payload.current,
                     energy: payload.energy,
                     stepCount: payload.stepCount ?? payload.steps,

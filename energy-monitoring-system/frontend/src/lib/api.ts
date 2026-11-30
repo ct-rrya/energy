@@ -33,6 +33,7 @@ export interface ChatResponseDto {
  */
 export interface TelemetryData {
   voltage: number;
+  capacitorVoltage?: number;
   current: number;
   power: number;
   energyToday: number;

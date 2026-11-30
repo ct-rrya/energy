@@ -27,10 +27,14 @@ import type { SensorReading } from '../types/dashboard.types';
  */
 export function useLiveSensorData() {
   const { socket, isConnected: isSocketConnected } = useSocket();
-  const { lastReading: globalLastReading } = useHardwareStatus();
+  const {
+    lastReading: globalLastReading,
+    liveCapacitorVoltage: globalLiveCapVoltage,
+  } = useHardwareStatus();
   const queryClient = useQueryClient();
   const initialSnapshotHandledRef = useRef(false);
   const [lastReading, setLastReading] = useState<SensorReading | undefined>(undefined);
+  const [liveCapacitorVoltage, setLiveCapacitorVoltage] = useState<number | null>(null);
   const [hasLiveFirebasePush, setHasLiveFirebasePush] = useState(false);
 
   // Fetch initial/fallback data from REST API (keep lightweight 8s safety poll unless live push is active)
@@ -51,6 +55,7 @@ export function useLiveSensorData() {
         return {
           sensorId: latestReading.sensorId || '',
           voltage: latestReading.voltage || 0,
+          capacitorVoltage: latestReading.capacitorVoltage,
           current: latestReading.current || 0,
           power: latestReading.power || 0,
           energy: latestReading.energy || 0,
@@ -66,6 +71,12 @@ export function useLiveSensorData() {
     staleTime: 5000,
     retry: 2,
   });
+
+  useEffect(() => {
+    if (globalLiveCapVoltage !== null && globalLiveCapVoltage !== undefined) {
+      setLiveCapacitorVoltage(globalLiveCapVoltage);
+    }
+  }, [globalLiveCapVoltage]);
 
   // Mirror newer global readings discovered by HardwareStatusContext (Socket.IO, Firestore, BLE, or safety poll)
   useEffect(() => {
@@ -152,9 +163,23 @@ export function useLiveSensorData() {
     const handleNewReading = (data: any) => {
       console.log('[useLiveSensorData] New reading from WebSocket:', data);
 
+      // Option 2 Transient Capacitor Drain Update (stepCount === 0):
+      // ONLY update live Capacitor Voltage; do NOT overwrite last step reading or invalidate totals.
+      if (data.stepCount === 0) {
+        setLiveCapacitorVoltage(
+          typeof data.capacitorVoltage === 'number' ? data.capacitorVoltage : 0,
+        );
+        return;
+      }
+
+      if (typeof data.capacitorVoltage === 'number') {
+        setLiveCapacitorVoltage(data.capacitorVoltage);
+      }
+
       setLastReading({
         sensorId: data.sensorId || '',
         voltage: data.voltage || 0,
+        capacitorVoltage: data.capacitorVoltage,
         current: data.current || 0,
         power: data.power || 0,
         energy: data.energy || 0,
@@ -178,6 +203,7 @@ export function useLiveSensorData() {
 
   return {
     lastReading,
+    liveCapacitorVoltage,
     isConnected: hasLiveFirebasePush || isSocketConnected,
   };
 }

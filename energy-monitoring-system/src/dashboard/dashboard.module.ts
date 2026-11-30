@@ -7,6 +7,7 @@ import { DashboardService } from './dashboard.service';
 import { DashboardController } from './dashboard.controller';
 import { EnergyModule } from '../energy/energy.module';
 import { AiModule } from '../ai/ai.module';
+import { IotModule } from '../iot/iot.module';
 import { Sensor, SensorSchema } from '../sensors/schemas/sensor.schema';
 
 /**
@@ -52,6 +53,9 @@ import { Sensor, SensorSchema } from '../sensors/schemas/sensor.schema';
 
     // Import AiModule for AI insights
     AiModule,
+
+    // Import IotModule via forwardRef for live capacitor voltage state
+    forwardRef(() => IotModule),
 
     // Import Sensor schema for sensor queries
     MongooseModule.forFeature([

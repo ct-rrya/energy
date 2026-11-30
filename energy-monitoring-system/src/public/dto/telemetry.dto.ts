@@ -7,10 +7,17 @@ import { ApiProperty } from '@nestjs/swagger';
  */
 export class TelemetryDto {
   @ApiProperty({
-    description: 'Current voltage in volts',
-    example: 12.5,
+    description: 'Current per-step piezo voltage in volts',
+    example: 2.15,
   })
   voltage: number;
+
+  @ApiProperty({
+    description: 'Live aggregated storage capacitor voltage (100 µF C1) in volts',
+    example: 1.5,
+    required: false,
+  })
+  capacitorVoltage?: number;
 
   @ApiProperty({
     description: 'Current current in amperes',

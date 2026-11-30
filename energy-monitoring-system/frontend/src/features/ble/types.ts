@@ -22,6 +22,7 @@ export interface WiFiStatusNotification {
 export interface StepTelemetryNotification {
   event: 'step';
   steps?: number;
+  stepV?: number;
   voltage?: number;
   energy?: number;
   power?: number;

@@ -1,13 +1,17 @@
 import {
+  Inject,
   Injectable,
   Logger,
   OnApplicationBootstrap,
   OnModuleDestroy,
+  Optional,
+  forwardRef,
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { DashboardGateway } from './dashboard.gateway';
 import { EnergyService } from '../energy/energy.service';
 import { GeminiAIService } from '../ai/gemini-ai.service';
+import { IotService } from '../iot/iot.service';
 import { StatisticsUpdateEventDto } from './dto';
 import { InjectModel } from '@nestjs/mongoose';
 import { Model } from 'mongoose';
@@ -61,6 +65,9 @@ export class DashboardService
     private geminiAIService: GeminiAIService,
     private configService: ConfigService,
     @InjectModel(Sensor.name) private sensorModel: Model<SensorDocument>,
+    @Optional()
+    @Inject(forwardRef(() => IotService))
+    private iotService?: IotService,
   ) {
     // Get update interval from config (default: 10 seconds)
     this.updateIntervalMs = 10000; // 10 seconds
@@ -234,6 +241,14 @@ export class DashboardService
 
     const now = Date.now();
     if (this.metricsCache && now < this.metricsCache.expiresAt) {
+      const liveCap = this.iotService?.getLiveCapacitorState();
+      if (liveCap) {
+        return {
+          ...this.metricsCache.data,
+          liveCapacitorVoltage: Number(liveCap.capacitorVoltage.toFixed(2)),
+          liveCapacitorUpdatedAt: liveCap.updatedAt.toISOString(),
+        };
+      }
       return this.metricsCache.data;
     }
 
@@ -369,6 +384,14 @@ Examples for NORMAL_GENERATION:
 
     const exactEnergyMWh = rawStats.totalEnergyMWh ?? 0;
     const exactEnergyKWh = exactEnergyMWh / 1_000_000;
+    const liveCap = this.iotService?.getLiveCapacitorState();
+    const lastReadingTimestampMs = stats.lastReading?.timestamp
+      ? new Date(stats.lastReading.timestamp).getTime()
+      : 0;
+    const liveCapacitorVoltage =
+      liveCap && liveCap.updatedAt.getTime() >= lastReadingTimestampMs
+        ? Number(liveCap.capacitorVoltage.toFixed(2))
+        : Number(Number((stats.lastReading as any)?.capacitorVoltage ?? 0).toFixed(2));
 
     return {
       dailyEnergy: exactEnergyKWh,
@@ -387,6 +410,8 @@ Examples for NORMAL_GENERATION:
       lastReadingAt: stats.lastReading?.timestamp || null,
       lastReadingPower: stats.lastReading?.power || null,
       lastReadingSensorId: stats.lastReading?.sensorId || null,
+      liveCapacitorVoltage,
+      liveCapacitorUpdatedAt: liveCap?.updatedAt?.toISOString() ?? null,
       aiInsight,
     };
   }

@@ -29,6 +29,8 @@ export interface DashboardMetrics {
   todayAvgVoltage?: number;      // Average voltage today
   todayAvgPower?: number;        // Average power today
   todayAvgCurrent?: number;      // Average current today
+  liveCapacitorVoltage?: number; // Live 100 µF capacitor voltage (including transient drain)
+  liveCapacitorUpdatedAt?: string | null;
 }
 
 /**

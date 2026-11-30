@@ -33,6 +33,7 @@ export interface HardwareStatusContextValue {
   pulseColor?: string;
   statusClass: string;
   lastReading: SensorReading | undefined;
+  liveCapacitorVoltage: number | null;
   lastSeenAt: Date | null;
   hasEverConnected: boolean;
   isHardwareConnected: boolean;
@@ -80,6 +81,7 @@ export const HardwareStatusContext = createContext<HardwareStatusContextValue>({
   pulseColor: undefined,
   statusClass: DEFAULT_STATUS_CONFIG.waiting.statusClass,
   lastReading: undefined,
+  liveCapacitorVoltage: null,
   lastSeenAt: null,
   hasEverConnected: false,
   isHardwareConnected: false,
@@ -104,6 +106,7 @@ export function HardwareStatusProvider({ children }: { children: React.ReactNode
 
   const [status, setStatus] = useState<HardwareConnectionStatus>('waiting');
   const [lastReading, setLastReading] = useState<SensorReading | undefined>(undefined);
+  const [liveCapacitorVoltage, setLiveCapacitorVoltage] = useState<number | null>(null);
   const [lastSeenAt, setLastSeenAt] = useState<Date | null>(null);
 
   const lastSeenMsRef = useRef<number | null>(null);
@@ -258,12 +261,17 @@ export function HardwareStatusProvider({ children }: { children: React.ReactNode
             const reading: SensorReading = {
               sensorId: data.sensorId || '',
               voltage: data.voltage || 0,
+              capacitorVoltage: data.capacitorVoltage,
               current: data.current || 0,
               power: data.power || 0,
               energy: data.energy || 0,
               stepCount: data.stepCount || 0,
               timestamp: Number.isFinite(parsedMs) ? new Date(parsedMs).toISOString() : new Date().toISOString(),
             };
+
+            if (typeof data.capacitorVoltage === 'number') {
+              setLiveCapacitorVoltage(data.capacitorVoltage);
+            }
 
             if (isNewerReading) {
               latestReadingTsRef.current = parsedMs;
@@ -300,15 +308,29 @@ export function HardwareStatusProvider({ children }: { children: React.ReactNode
 
     const handleNewReading = (data: any) => {
       const tsStr = data.timestamp || new Date().toISOString();
+      lastRealtimePushMsRef.current = Date.now();
+
+      // Option 2 Transient Capacitor Drain Update (stepCount === 0):
+      // ONLY update live capacitor voltage & sensor online timestamp; do NOT overwrite last step reading or trigger full DB refetch.
+      if (data.stepCount === 0) {
+        setLiveCapacitorVoltage(typeof data.capacitorVoltage === 'number' ? data.capacitorVoltage : 0);
+        markHardwareConnected();
+        return;
+      }
+
       const parsedMs = new Date(tsStr).getTime();
       if (Number.isFinite(parsedMs) && parsedMs > latestReadingTsRef.current) {
         latestReadingTsRef.current = parsedMs;
       }
-      lastRealtimePushMsRef.current = Date.now();
+
+      if (typeof data.capacitorVoltage === 'number') {
+        setLiveCapacitorVoltage(data.capacitorVoltage);
+      }
 
       markHardwareConnected({
         sensorId: data.sensorId,
         voltage: data.voltage,
+        capacitorVoltage: data.capacitorVoltage,
         current: data.current,
         power: data.power,
         energy: data.energy,
@@ -458,13 +480,14 @@ export function HardwareStatusProvider({ children }: { children: React.ReactNode
     pulseColor: config.pulseColor,
     statusClass: config.statusClass,
     lastReading,
+    liveCapacitorVoltage,
     lastSeenAt,
     hasEverConnected,
     isHardwareConnected: status === 'connected',
     markHardwareConnected,
     markHardwareDisconnected,
     refreshStatus: checkInitialHardwareState,
-  }), [status, config, lastReading, lastSeenAt, hasEverConnected, markHardwareConnected, markHardwareDisconnected, checkInitialHardwareState]);
+  }), [status, config, lastReading, liveCapacitorVoltage, lastSeenAt, hasEverConnected, markHardwareConnected, markHardwareDisconnected, checkInitialHardwareState]);
 
   return (
     <HardwareStatusContext.Provider value={value}>

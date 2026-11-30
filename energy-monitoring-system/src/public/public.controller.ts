@@ -1,10 +1,13 @@
 import {
   Controller,
   Get,
+  Inject,
   Logger,
+  Optional,
   ServiceUnavailableException,
   UseInterceptors,
   UseGuards,
+  forwardRef,
 } from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiResponse } from '@nestjs/swagger';
 import { CacheInterceptor, CacheTTL } from '@nestjs/cache-manager';
@@ -12,6 +15,7 @@ import { Throttle, SkipThrottle } from '@nestjs/throttler';
 import { RateLimitGuard } from '../common/guards/rate-limit.guard';
 import { TelemetryDto } from './dto/telemetry.dto';
 import { EnergyService } from '../energy/energy.service';
+import { IotService } from '../iot/iot.service';
 
 /**
  * PublicController
@@ -27,7 +31,12 @@ import { EnergyService } from '../energy/energy.service';
 export class PublicController {
   private readonly logger = new Logger(PublicController.name);
 
-  constructor(private readonly energyService: EnergyService) {}
+  constructor(
+    private readonly energyService: EnergyService,
+    @Optional()
+    @Inject(forwardRef(() => IotService))
+    private readonly iotService?: IotService,
+  ) {}
 
   /**
    * GET /api/public/telemetry
@@ -218,12 +227,22 @@ export class PublicController {
       }
 
       const latestReading = recentReadings[0];
+      const liveCapState = this.iotService?.getLiveCapacitorState();
+      const latestTimestampMs = latestReading.timestamp
+        ? new Date(latestReading.timestamp).getTime()
+        : 0;
+      const effectiveCapVoltage =
+        liveCapState && liveCapState.updatedAt.getTime() > latestTimestampMs
+          ? liveCapState.capacitorVoltage
+          : (latestReading.capacitorVoltage ?? 0);
 
       // Map to TelemetryDto format (Requirement 11.5)
+      // Preserve up to 6 decimal places for micro-scale piezo current & power (0.001-0.050 W)
       const telemetryData: TelemetryDto = {
-        voltage: Math.round(latestReading.voltage * 100) / 100, // 2 decimal places
-        current: Math.round(latestReading.current * 100) / 100,
-        power: Math.round(latestReading.power * 100) / 100,
+        voltage: Number(Number(latestReading.voltage || 0).toFixed(2)),
+        capacitorVoltage: Number(Number(effectiveCapVoltage || 0).toFixed(2)),
+        current: Number(Number(latestReading.current || 0).toFixed(6)),
+        power: Number(Number(latestReading.power || 0).toFixed(6)),
         energyToday: todayData.estimatedEnergyKWh, // Energy in kWh
         timestamp: latestReading.timestamp.toISOString(),
         status: 'online', // If we got data, system is online

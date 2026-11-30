@@ -74,7 +74,7 @@ function DashboardPageContent() {
     data: metrics,
   } = useDashboardMetrics();
 
-  const { lastReading } = useLiveSensorData();
+  const { lastReading, liveCapacitorVoltage } = useLiveSensorData();
 
   // Last known good data cache for fallback (Requirements 19.2, 19.5)
   const [lastGoodReading, setLastGoodReading] = useState<SensorReading | undefined>(undefined);
@@ -183,7 +183,7 @@ function DashboardPageContent() {
             width: 100%;
             min-width: 0;
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             grid-auto-rows: 1fr;
             gap: 0;
             border: 1px solid var(--line);
@@ -368,19 +368,19 @@ function DashboardPageContent() {
             })()}
           </div>
 
-          {/* Voltage */}
+          {/* Step Voltage (Per-Step Piezo Output) */}
           <div className="metric-voltage min-w-0">
             <MetricCard
               inline
-              label="Voltage"
-              plainDescription="Electrical Push"
+              label="Step Voltage"
+              plainDescription="Piezo Output (Per Step)"
               tooltip={{
-                title: "Voltage (Volts)",
+                title: "Step Voltage (Volts)",
                 description: getVoltageTooltip(displayReading?.voltage),
               }}
               value={displayReading?.voltage}
               unit="V"
-              precision={5}
+              precision={2}
               color="accent"
               dotColor="#13B95C"
               subtitle={
@@ -389,6 +389,44 @@ function DashboardPageContent() {
                   : undefined
               }
             />
+          </div>
+
+          {/* Capacitor Storage (100 µF C1 — visibly stacks & drains to 0.00 V) */}
+          <div className="metric-capacitor min-w-0">
+            {(() => {
+              const capV =
+                liveCapacitorVoltage ??
+                displayMetrics?.liveCapacitorVoltage ??
+                displayReading?.capacitorVoltage;
+              const storedEnergyMJ =
+                capV !== undefined && capV > 0
+                  ? 0.5 * 0.0001 * capV * capV * 1000
+                  : 0;
+              const capSubtitle =
+                capV === undefined
+                  ? "100 µF storage cap"
+                  : capV < 0.05
+                  ? "Drained (0.00 V)"
+                  : `Stored: ${storedEnergyMJ.toFixed(3)} mJ`;
+              return (
+                <MetricCard
+                  inline
+                  label="Capacitor (C1)"
+                  plainDescription="100 µF Stored Voltage"
+                  tooltip={{
+                    title: "Capacitor Storage (100 µF C1)",
+                    description:
+                      "Live voltage stored inside the 100 µF capacitor. Rises as footsteps stack up and visibly drains back to 0.00 V when idle.",
+                  }}
+                  value={capV}
+                  unit="V"
+                  precision={2}
+                  color="accent"
+                  dotColor="#2DD4BF"
+                  subtitle={capSubtitle}
+                />
+              );
+            })()}
           </div>
 
           {/* Current */}
@@ -403,7 +441,7 @@ function DashboardPageContent() {
               }}
               value={displayReading?.current ? displayReading.current * 1000 : undefined}
               unit="mA"
-              precision={5}
+              precision={3}
               color="blue"
               dotColor="#7FE0A8"
               subtitle={

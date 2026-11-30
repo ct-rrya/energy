@@ -1,6 +1,7 @@
-import { Module } from '@nestjs/common';
+import { Module, forwardRef } from '@nestjs/common';
 import { PublicController } from './public.controller';
 import { EnergyModule } from '../energy/energy.module';
+import { IotModule } from '../iot/iot.module';
 
 /**
  * PublicModule
@@ -12,6 +13,7 @@ import { EnergyModule } from '../energy/energy.module';
 @Module({
   imports: [
     EnergyModule, // For accessing EnergyService to get telemetry data
+    forwardRef(() => IotModule), // For live in-memory capacitor voltage state
     // CacheModule configuration at app level
   ],
   controllers: [PublicController],

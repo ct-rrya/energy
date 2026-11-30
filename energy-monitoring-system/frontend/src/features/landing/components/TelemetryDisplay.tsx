@@ -613,30 +613,47 @@ export default function TelemetryDisplay({
           marginBottom: '16px',
         }}
       >
-        {/* Voltage */}
+        {/* Step Voltage (Piezo Output) */}
         <MetricCard
           icon={<Zap size={24} color="#FFFFFF" strokeWidth={2.5} />}
-          label="Voltage"
-          value={telemetryData.voltage.toFixed(5)}
+          label="Step Voltage"
+          value={telemetryData.voltage.toFixed(2)}
           unit="V"
           iconBgColor="linear-gradient(135deg, #428475, #2D6559)"
         />
 
-        {/* Current */}
+        {/* Capacitor Storage (100 µF C1) */}
+        <MetricCard
+          icon={<Battery size={24} color="#FFFFFF" strokeWidth={2.5} />}
+          label="Capacitor (C1)"
+          value={(telemetryData.capacitorVoltage ?? 0).toFixed(2)}
+          unit="V"
+          iconBgColor="linear-gradient(135deg, #2D8A7B, #1D6358)"
+        />
+
+        {/* Current (auto-scaled to mA when < 1 A) */}
         <MetricCard
           icon={<Activity size={24} color="#FFFFFF" strokeWidth={2.5} />}
           label="Current"
-          value={telemetryData.current.toFixed(5)}
-          unit="A"
+          value={
+            telemetryData.current > 0 && telemetryData.current < 1
+              ? (telemetryData.current * 1000).toFixed(3)
+              : telemetryData.current.toFixed(4)
+          }
+          unit={telemetryData.current > 0 && telemetryData.current < 1 ? 'mA' : 'A'}
           iconBgColor="linear-gradient(135deg, #89D7B7, #6FC5A0)"
         />
 
-        {/* Power */}
+        {/* Power (auto-scaled to mW when < 1 W) */}
         <MetricCard
           icon={<Power size={24} color="#FFFFFF" strokeWidth={2.5} />}
           label="Power"
-          value={telemetryData.power.toFixed(5)}
-          unit="W"
+          value={
+            telemetryData.power > 0 && telemetryData.power < 1
+              ? (telemetryData.power * 1000).toFixed(3)
+              : telemetryData.power.toFixed(4)
+          }
+          unit={telemetryData.power > 0 && telemetryData.power < 1 ? 'mW' : 'W'}
           iconBgColor="linear-gradient(135deg, #1A312C, #0F1F1B)"
         />
 
@@ -644,7 +661,7 @@ export default function TelemetryDisplay({
         <MetricCard
           icon={<Battery size={24} color="#FFFFFF" strokeWidth={2.5} />}
           label="Energy Today"
-          value={telemetryData.energyToday.toFixed(5)}
+          value={telemetryData.energyToday.toFixed(6)}
           unit="kWh"
           iconBgColor="linear-gradient(135deg, #428475, #89D7B7)"
         />

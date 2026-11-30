@@ -588,9 +588,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/contexts/BleContext.tsx": {
-    "mtime": 1795598677.894629,
-    "seen": 1795616343.8074985,
-    "ast_hash": "9da592b452182fbe0223b31264fc1f5a",
+    "mtime": 1796016810.2646096,
+    "seen": 1796016883.1636527,
+    "ast_hash": "492b7299be5f67d58b60e853ca8069e8",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/contexts/HardwareStatusContext.test.tsx": {
@@ -600,9 +600,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/contexts/HardwareStatusContext.tsx": {
-    "mtime": 1795713421.274554,
-    "seen": 1795713469.057589,
-    "ast_hash": "023d6e960f5fa9c8d07b6553f7434750",
+    "mtime": 1796016810.572616,
+    "seen": 1796016883.1636589,
+    "ast_hash": "083496ec6e93b5c76235fa8b2a52671d",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/contexts/SocketContext.tsx": {
@@ -960,9 +960,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/ble/types.ts": {
-    "mtime": 1795588761.939875,
-    "seen": 1795616343.8077137,
-    "ast_hash": "b657a1bc04844d7cdbae7f32fa2411ec",
+    "mtime": 1796016627.3533556,
+    "seen": 1796016883.1638258,
+    "ast_hash": "62753790d7871675ee223ee365abf1ee",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/ble/wifiNetworks.ts": {
@@ -1410,9 +1410,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/dashboard/hooks/useLiveSensorData.ts": {
-    "mtime": 1795590077.1516027,
-    "seen": 1795616343.8079793,
-    "ast_hash": "23b428b12fd362382f72612b5631a4a8",
+    "mtime": 1796016811.703362,
+    "seen": 1796016883.16402,
+    "ast_hash": "832f81de16cef8d906e2b6d6c80a02cb",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/dashboard/hooks/usePowerGeneration.ts": {
@@ -1452,9 +1452,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/dashboard/pages/DashboardPage.tsx": {
-    "mtime": 1795773202.035292,
-    "seen": 1795773226.5430098,
-    "ast_hash": "ba500fd7603417360d80f3d8cd0874b9",
+    "mtime": 1796016811.8629403,
+    "seen": 1796016883.1640377,
+    "ast_hash": "644bd5a0b0135eb59d648696575bee85",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/dashboard/pages/HealthCheckPage.tsx": {
@@ -1470,9 +1470,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/dashboard/types/dashboard.types.ts": {
-    "mtime": 1795589727.325213,
-    "seen": 1795616343.8080132,
-    "ast_hash": "8e25d493f7546682f10e2d0902c0724b",
+    "mtime": 1796016629.125489,
+    "seen": 1796016883.164045,
+    "ast_hash": "b537f7eb9c3b5cfff04f15c55b936f33",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/dashboard/types/hero-dashboard.types.ts": {
@@ -1608,9 +1608,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/landing/components/TelemetryDisplay.tsx": {
-    "mtime": 1795629154.6030014,
-    "seen": 1795630421.893059,
-    "ast_hash": "2b0a286bd5cf7493d92a91ed91cdc97f",
+    "mtime": 1796016812.067929,
+    "seen": 1796016883.164118,
+    "ast_hash": "5c52122c23b9a36c7b7eeaacfab291cd",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/landing/components/index.ts": {
@@ -2022,9 +2022,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/lib/api.ts": {
-    "mtime": 1795965525.2838826,
-    "seen": 1795965565.7809792,
-    "ast_hash": "81ad2ec91d049d41b88c307bfa5c7374",
+    "mtime": 1796016630.301146,
+    "seen": 1796016883.1643388,
+    "ast_hash": "432a969bbe65f0bbe31df498e76e27a8",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/lib/calculateTrend.example.tsx": {
@@ -2856,15 +2856,15 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/dashboard/dashboard.module.ts": {
-    "mtime": 1795325422.8514125,
-    "seen": 1795616343.8089664,
-    "ast_hash": "a521f85fa095c03a5c3b48ef24d8346c",
+    "mtime": 1796016448.1104548,
+    "seen": 1796016883.1648364,
+    "ast_hash": "f734be9a3111c2ce817646e2e1b6b522",
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/dashboard/dashboard.service.ts": {
-    "mtime": 1795705444.8880434,
-    "seen": 1795705887.3853905,
-    "ast_hash": "9661cb663a13f149c53adc600e3a0f0d",
+    "mtime": 1796016486.20023,
+    "seen": 1796016883.1648393,
+    "ast_hash": "33aac097c7d5682a14f342df7059bdb1",
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/dashboard/dto/dashboard-events.dto.ts": {
@@ -3192,9 +3192,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/iot/iot.service.ts": {
-    "mtime": 1795755806.0523083,
-    "seen": 1795756154.010859,
-    "ast_hash": "bdc68efac24d6db6e14243efddb006fe",
+    "mtime": 1796016812.4191947,
+    "seen": 1796016883.1650295,
+    "ast_hash": "e686031b8598bd5c90705a83040acc55",
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/iot/schemas/energy-reading.schema.ts": {
@@ -3324,9 +3324,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/public/dto/telemetry.dto.ts": {
-    "mtime": 1789393349.5816238,
-    "seen": 1795616343.8092804,
-    "ast_hash": "d7a78fe45b97ed1a3d9ebf9b7ccf822b",
+    "mtime": 1796016812.477736,
+    "seen": 1796016883.1651156,
+    "ast_hash": "87daa1050e2815c30cdb15ad765cd9d0",
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/public/public.controller.spec.ts": {
@@ -3336,15 +3336,15 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/public/public.controller.ts": {
-    "mtime": 1795325422.9567957,
-    "seen": 1795616343.8092868,
-    "ast_hash": "ca722ec79b7b053b0a58073b4ed104d2",
+    "mtime": 1796016812.58584,
+    "seen": 1796016883.1651223,
+    "ast_hash": "6ee02953818236890942304f633090d6",
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/public/public.module.ts": {
-    "mtime": 1789393349.5816238,
-    "seen": 1795616343.80929,
-    "ast_hash": "35d61b1f93eed33c3a7193e0fbe4df4f",
+    "mtime": 1796016812.669417,
+    "seen": 1796016883.1651254,
+    "ast_hash": "320a285f3526c5ab4de9aca4facf2a7f",
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/reports/dto/generate-report.dto.ts": {
@@ -4409,22 +4409,16 @@
     "ast_hash": "a0523745e10b776dfc446068094bb96f",
     "semantic_hash": ""
   },
-  "graphify-out/converted/Appendix_M_Finals_Weeks_11-13_Completed_Updated_3cafacdd.md": {
-    "mtime": 1795964283.5711215,
-    "seen": 1795964301.4323587,
-    "ast_hash": "7d20a4679ec81157c79ca009c4d1fc2d",
+  "BACKEND_WEB_AGENT_HANDOFF (1).md": {
+    "mtime": 1796015911.4855058,
+    "seen": 1796016883.1652977,
+    "ast_hash": "d6d62b63df35684dbb168ecdaef07f8c",
     "semantic_hash": ""
   },
-  "graphify-out/converted/Appendix_M_Midterms_Weeks_7-10_Completed_Updated_1418fdfb.md": {
-    "mtime": 1795964283.7015598,
-    "seen": 1795964301.4323738,
-    "ast_hash": "9c34bac7809b739b3dca61796586847b",
-    "semantic_hash": ""
-  },
-  "graphify-out/converted/Appendix_M_Prelims_Weeks_1-6_Completed_Updated_101ab310.md": {
-    "mtime": 1795964283.869545,
-    "seen": 1795964301.4323864,
-    "ast_hash": "06a8b5cb1a2c7382d10abdd3da7a6a89",
+  "backend_web_agent_handoff.md": {
+    "mtime": 1796015905.3614595,
+    "seen": 1796016883.165301,
+    "ast_hash": "299cb91092e583484d1e6da908cb743e",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/package-lock.json": {

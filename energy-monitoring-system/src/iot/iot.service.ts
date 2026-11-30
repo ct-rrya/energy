@@ -71,6 +71,10 @@ export class IotService {
   private dailyEnergyCache: Map<string, number> = new Map(); // Track daily energy for milestones
   private batteryAlertCache: Map<string, number> = new Map(); // Track last battery alert time
   private stepCountCache = new Map<string, number>(); // Track step milestones per sensor
+  private liveCapacitorCache = new Map<
+    string,
+    { capacitorVoltage: number; updatedAt: Date }
+  >(); // Track live capacitor voltage (including transient idle drain)
 
   constructor(
     @InjectModel(EnergyReading.name)
@@ -133,8 +137,44 @@ export class IotService {
     // Step 2: Validate reading data
     this.validateReadingData(readingDto);
 
+    // Step 2.5: Option 2 Transient Capacitor Drain Sync (stepCount === 0)
+    // Broadcast live capacitor decay over Socket.IO without inserting zero-rows into MongoDB
+    if (readingDto.stepCount === 0) {
+      const receivedAt = new Date();
+      const capV = readingDto.capacitorVoltage ?? 0;
+
+      this.liveCapacitorCache.set(sensor._id.toString(), {
+        capacitorVoltage: capV,
+        updatedAt: receivedAt,
+      });
+
+      this.broadcastTransientDrain(readingDto, sensor, receivedAt).catch(
+        (err) => {
+          this.logger.error('Failed to broadcast transient capacitor drain:', err);
+        },
+      );
+
+      this.sensorsService.updateLastSeen(sensor._id.toString()).catch((err) => {
+        this.logger.error('Failed to update sensor lastSeen:', err);
+      });
+
+      return {
+        success: true,
+        readingId: 'transient_drain',
+        receivedAt,
+      };
+    }
+
     // Step 3: Store reading in database
     const reading = await this.storeReading(sensor._id.toString(), readingDto);
+
+    // Keep live capacitor cache fresh on real footsteps
+    if (reading.capacitorVoltage !== undefined) {
+      this.liveCapacitorCache.set(sensor._id.toString(), {
+        capacitorVoltage: reading.capacitorVoltage,
+        updatedAt: reading.receivedAt ?? new Date(),
+      });
+    }
 
     // Step 4: Broadcast to dashboard (fire and forget)
     this.broadcastNewReading(reading, sensor).catch((error) => {
@@ -519,6 +559,69 @@ export class IotService {
     } catch (error) {
       // Log error but don't throw (fire and forget)
       console.error('Failed to broadcast new reading:', error);
+    }
+  }
+
+  /**
+   * Get Live Capacitor State
+   *
+   * Returns the latest in-memory capacitor voltage (including transient idle drain)
+   * for a specific sensor or the most recently updated sensor overall.
+   */
+  getLiveCapacitorState(
+    sensorId?: string,
+  ): { capacitorVoltage: number; updatedAt: Date } | null {
+    if (sensorId) {
+      return this.liveCapacitorCache.get(sensorId) ?? null;
+    }
+
+    let latest: { capacitorVoltage: number; updatedAt: Date } | null = null;
+    for (const entry of this.liveCapacitorCache.values()) {
+      if (!latest || entry.updatedAt.getTime() > latest.updatedAt.getTime()) {
+        latest = entry;
+      }
+    }
+    return latest;
+  }
+
+  /**
+   * Broadcast Transient Capacitor Drain (Option 2)
+   *
+   * Emits a stepCount: 0 'reading:new' WebSocket event so connected dashboards
+   * animate live capacitor decay down to 0.00 V without writing to MongoDB.
+   */
+  private async broadcastTransientDrain(
+    readingDto: CreateReadingDto,
+    sensor: any,
+    receivedAt: Date,
+  ): Promise<void> {
+    try {
+      const gateway = this.dashboardService.getGateway();
+      const capV = readingDto.capacitorVoltage ?? 0;
+
+      const event: NewReadingEventDto = {
+        id: `drain_${receivedAt.getTime()}`,
+        sensorId: sensor._id.toString(),
+        sensorName: sensor.name,
+        sensorLocation: sensor.location,
+        voltage: 0,
+        current: 0,
+        power: 0,
+        energy: 0,
+        batteryPercentage: readingDto.batteryPercentage ?? 100,
+        temperature: readingDto.temperature,
+        frequency: 0,
+        stepCount: 0,
+        capacitorVoltage: capV,
+        wifiConnected: readingDto.wifiConnected ?? true,
+        bluetoothConnected: readingDto.bluetoothConnected ?? false,
+        timestamp: new Date(readingDto.timestamp),
+        receivedAt,
+      };
+
+      gateway.broadcastNewReading(event);
+    } catch (error) {
+      this.logger.error('Failed to broadcast transient capacitor drain:', error);
     }
   }
 
@@ -1060,6 +1163,13 @@ export class IotService {
     // Step 3: Store reading
     const reading = await this.storeReading(sensor._id.toString(), readingDto);
 
+    if (reading.capacitorVoltage !== undefined) {
+      this.liveCapacitorCache.set(sensor._id.toString(), {
+        capacitorVoltage: reading.capacitorVoltage,
+        updatedAt: reading.receivedAt ?? new Date(),
+      });
+    }
+
     // Step 3.5: Broadcast new reading to dashboard and push to Firebase (fire and forget)
     this.broadcastNewReading(reading, sensor).catch((error) => {
       this.logger.error('Failed to broadcast new piezo reading:', error);
@@ -1180,7 +1290,7 @@ export class IotService {
       if (detected) {
         // Calculate energy (clamp to 0 to handle voltage drops)
         const capacitance =
-          this.configService.get<number>('PIEZO_CAPACITANCE') || 0.0022;
+          this.configService.get<number>('PIEZO_CAPACITANCE') || 0.0001;
         const energy = Math.max(
           0,
           0.5 * capacitance * (currentVoltage ** 2 - previousVoltage ** 2),
