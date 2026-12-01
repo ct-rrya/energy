@@ -2994,9 +2994,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/email/email.service.ts": {
-    "mtime": 1795767476.1819835,
-    "seen": 1795767701.1864777,
-    "ast_hash": "3b3d747bd165bb6f9fc3e53c7f21cba6",
+    "mtime": 1796135874.8146837,
+    "seen": 1796135928.2962668,
+    "ast_hash": "8c91f12015e4695c50397ab4955cfcd4",
     "semantic_hash": ""
   },
   "energy-monitoring-system/src/energy-computation.spec.ts": {
@@ -4407,18 +4407,6 @@
     "mtime": 1795963969.380688,
     "seen": 1795964301.4297292,
     "ast_hash": "a0523745e10b776dfc446068094bb96f",
-    "semantic_hash": ""
-  },
-  "BACKEND_WEB_AGENT_HANDOFF (1).md": {
-    "mtime": 1796015911.4855058,
-    "seen": 1796016883.1652977,
-    "ast_hash": "d6d62b63df35684dbb168ecdaef07f8c",
-    "semantic_hash": ""
-  },
-  "backend_web_agent_handoff.md": {
-    "mtime": 1796015905.3614595,
-    "seen": 1796016883.165301,
-    "ast_hash": "299cb91092e583484d1e6da908cb743e",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/package-lock.json": {

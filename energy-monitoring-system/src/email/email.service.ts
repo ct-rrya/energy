@@ -31,6 +31,7 @@ import { Resend } from 'resend';
  */
 @Injectable()
 export class EmailService {
+  private static readonly DEFAULT_PRODUCTION_FRONTEND_URL = 'https://ecostep.cebutech.digital';
   private readonly logger = new Logger(EmailService.name);
   private resend: Resend | null = null;
   private isConfigured = false;
@@ -182,6 +183,7 @@ export class EmailService {
 
     // Format access code with dashes: ABC-123-DEF-456
     const formattedCode = this.formatAccessCode(accessCode);
+    const loginUrl = `${this.resolveFrontendUrl()}/admin/login`;
 
     return `
 <!DOCTYPE html>
@@ -220,9 +222,9 @@ export class EmailService {
             <p style="font-size: 16px; margin-bottom: 15px;">Use this code to access the EcoStep monitoring system at:</p>
             
             <p style="font-size: 16px; margin-bottom: 20px;">
-                <a href="${this.configService.get<string>('FRONTEND_URL') || 'http://localhost:5173'}/admin/login" 
+                <a href="${loginUrl}" 
                    style="color: #39FF88; text-decoration: none; font-weight: 600;">
-                    ${this.configService.get<string>('FRONTEND_URL') || 'http://localhost:5173'}/admin/login
+                    ${loginUrl}
                 </a>
             </p>
         </div>
@@ -312,10 +314,7 @@ export class EmailService {
         : payload.severity === 'warning'
           ? '#d97706'
           : '#0284c7';
-    const frontendUrl =
-      this.configService.get<string>('FRONTEND_URL') ||
-      this.configService.get<string>('CORS_ORIGIN')?.split(',')[0]?.trim() ||
-      '';
+    const frontendUrl = this.resolveFrontendUrl();
     const detectedStr = (payload.detectedAt || new Date()).toLocaleString('en-PH', {
       timeZone: 'Asia/Manila',
       dateStyle: 'medium',
@@ -346,7 +345,7 @@ export class EmailService {
 
     const linkHtml = frontendUrl
       ? `<p style="margin:20px 0 0 0;">
-          <a href="${frontendUrl.replace(/\/$/, '')}/diagnostics" style="display:inline-block;background:#19d46a;color:#0d1b14;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;font-size:13.5px;">Open Tile Diagnostics</a>
+          <a href="${frontendUrl}/admin/diagnostics" style="display:inline-block;background:#19d46a;color:#0d1b14;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:8px;font-size:13.5px;">Open Tile Diagnostics</a>
          </p>`
       : '';
 
@@ -398,6 +397,59 @@ export class EmailService {
       `Health alert email dispatched for "${payload.title}": sent=${sent}, failed=${failed}`,
     );
     return { sent, failed, skipped: false };
+  }
+
+  /**
+   * Resolve the public frontend base URL for links embedded in outbound emails.
+   * Prefers a non-local URL from FRONTEND_URL or CORS_ORIGIN so production emails
+   * never point to localhost even when localhost is listed first in CORS_ORIGIN.
+   */
+  private resolveFrontendUrl(): string {
+    const rawCandidates = [
+      ...(this.configService.get<string>('FRONTEND_URL') || '').split(','),
+      ...(this.configService.get<string>('CORS_ORIGIN') || '').split(','),
+    ]
+      .map((entry) => entry.trim().replace(/\/+$/, ''))
+      .filter((entry) => /^https?:\/\//i.test(entry));
+
+    const publicUrl = rawCandidates.find((url) => !this.isLocalOrPrivateUrl(url));
+    if (publicUrl) {
+      return publicUrl;
+    }
+
+    const nodeEnv = (this.configService.get<string>('NODE_ENV') || '').toLowerCase();
+    const isHosted = Boolean(this.configService.get<string>('RENDER'));
+    if (nodeEnv === 'production' || isHosted) {
+      return EmailService.DEFAULT_PRODUCTION_FRONTEND_URL;
+    }
+
+    return rawCandidates[0] || 'http://localhost:5173';
+  }
+
+  private isLocalOrPrivateUrl(url: string): boolean {
+    try {
+      const host = new URL(url).hostname.toLowerCase();
+      if (
+        host === 'localhost' ||
+        host === '127.0.0.1' ||
+        host === '0.0.0.0' ||
+        host === '::1' ||
+        host === '[::1]'
+      ) {
+        return true;
+      }
+      if (/^10\.\d+\.\d+\.\d+$/.test(host) || /^192\.168\.\d+\.\d+$/.test(host)) {
+        return true;
+      }
+      const match172 = /^172\.(\d+)\.\d+\.\d+$/.exec(host);
+      if (match172) {
+        const secondOctet = Number(match172[1]);
+        return secondOctet >= 16 && secondOctet <= 31;
+      }
+      return false;
+    } catch {
+      return true;
+    }
   }
 
   private escapeHtml(value: string): string {
