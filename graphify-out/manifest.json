@@ -84,9 +84,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/App.tsx": {
-    "mtime": 1795756089.6702137,
-    "seen": 1795756154.009593,
-    "ast_hash": "21c7d77099fd22c0fbb0eda99c5bc83c",
+    "mtime": 1796139156.408856,
+    "seen": 1796139184.362294,
+    "ast_hash": "f43d5c8abb1fcd98367f917d42c80b35",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/api/client.ts": {
@@ -1632,9 +1632,9 @@
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/landing/pages/LandingPage.tsx": {
-    "mtime": 1795790076.9018648,
-    "seen": 1795790249.0102153,
-    "ast_hash": "ce30806791b8b96841d9e8c407907203",
+    "mtime": 1796137049.984692,
+    "seen": 1796139184.363199,
+    "ast_hash": "fcf1f4d1020a6dc6f88f540f095cd0f1",
     "semantic_hash": ""
   },
   "energy-monitoring-system/frontend/src/features/milestones/MilestonesAccess.test.tsx": {

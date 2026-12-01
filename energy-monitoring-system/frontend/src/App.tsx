@@ -18,7 +18,7 @@ import { router } from '@/routes';
  * - staleTime: 30s (data considered fresh for 30 seconds, reduces refetches)
  * - gcTime: 5min (keep unused data in cache for 5 minutes)
  * - refetchOnWindowFocus: false (prevent duplicate requests on focus)
- * - retry: 2 attempts for queries, 1 for mutations
+ * - retry: 2 attempts for queries, disabled for mutations (prevents reusing single-use Turnstile tokens and duplicate writes)
  */
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -29,7 +29,7 @@ const queryClient = new QueryClient({
       refetchOnWindowFocus: false, // Task 9.4: Prevent duplicate requests on focus
     },
     mutations: {
-      retry: 1,
+      retry: false,
     },
   },
 });

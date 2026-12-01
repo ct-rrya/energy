@@ -16,43 +16,43 @@ const PREVIEW_SLIDES: ReadonlyArray<{
   lightSrc: string;
   darkSrc: string;
 }> = [
-  {
-    id: 'central',
-    label: 'Central',
-    pathLabel: 'ecostep.cebutech.digital/dashboard',
-    caption: 'Live footstep power, today’s harvested energy, and campus milestones',
-    to: ROUTES.DASHBOARD,
-    lightSrc: '/previews/central-light.png',
-    darkSrc: '/previews/central-dark.png',
-  },
-  {
-    id: 'analytics',
-    label: 'Analytics',
-    pathLabel: 'ecostep.cebutech.digital/analytics',
-    caption: 'Interactive power, step count, voltage, and hourly trend charts',
-    to: ROUTES.ANALYTICS,
-    lightSrc: '/previews/analytics-light.png',
-    darkSrc: '/previews/analytics-dark.png',
-  },
-  {
-    id: 'reports',
-    label: 'Reports',
-    pathLabel: 'ecostep.cebutech.digital/reports',
-    caption: 'Generate and download official campus energy reports in PDF or CSV',
-    to: ROUTES.REPORTS,
-    lightSrc: '/previews/reports-light.png',
-    darkSrc: '/previews/reports-dark.png',
-  },
-  {
-    id: 'ecommunity',
-    label: 'ECommunity',
-    pathLabel: 'ecostep.cebutech.digital/feedback',
-    caption: 'Public campus Q&A board for tile issues, reviews, and feature ideas',
-    to: ROUTES.FEEDBACK,
-    lightSrc: '/previews/ecommunity-light.png',
-    darkSrc: '/previews/ecommunity-dark.png',
-  },
-];
+    {
+      id: 'central',
+      label: 'Central',
+      pathLabel: 'ecostep.cebutech.digital/dashboard',
+      caption: 'Live footstep power, today’s harvested energy, and campus milestones',
+      to: ROUTES.DASHBOARD,
+      lightSrc: '/previews/central-light.png',
+      darkSrc: '/previews/central-dark.png',
+    },
+    {
+      id: 'analytics',
+      label: 'Analytics',
+      pathLabel: 'ecostep.cebutech.digital/analytics',
+      caption: 'Interactive power, step count, voltage, and hourly trend charts',
+      to: ROUTES.ANALYTICS,
+      lightSrc: '/previews/analytics-light.png',
+      darkSrc: '/previews/analytics-dark.png',
+    },
+    {
+      id: 'reports',
+      label: 'Reports',
+      pathLabel: 'ecostep.cebutech.digital/reports',
+      caption: 'Generate and download official campus energy reports in PDF or CSV',
+      to: ROUTES.REPORTS,
+      lightSrc: '/previews/reports-light.png',
+      darkSrc: '/previews/reports-dark.png',
+    },
+    {
+      id: 'ecommunity',
+      label: 'ECommunity',
+      pathLabel: 'ecostep.cebutech.digital/feedback',
+      caption: 'Public campus Q&A board for tile issues, reviews, and feature ideas',
+      to: ROUTES.FEEDBACK,
+      lightSrc: '/previews/ecommunity-light.png',
+      darkSrc: '/previews/ecommunity-dark.png',
+    },
+  ];
 
 const SECTIONS: ReadonlyArray<{ id: string; label: string; to?: string }> = [
   { id: 'home', label: 'Home' },
