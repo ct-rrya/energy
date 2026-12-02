@@ -81,7 +81,7 @@ function getStageStyles(status: PipelineStageStatus) {
  * HardwarePipelineCard
  *
  * Displays:
- * 1. Composite 0-100 Tile Health Score & 3-pillar breakdown (Harvesting / Consistency / Telemetry)
+ * 1. Composite 0-100 Tile Health Score & 2-pillar breakdown (Power Output / Connection)
  * 2. Interactive 5-stage Hardware Pipeline Schematic (Piezo -> V/I Sensor -> Energy -> ESP32 -> Cloud)
  * 3. Electrical Fault-Signature Diagnosis & Technician Inspection Checklist
  */
@@ -108,7 +108,7 @@ export function HardwarePipelineCard({
 
   const score = insights?.healthScore ?? 0;
   const status = insights?.status ?? 'offline';
-  const breakdown = insights?.scoreBreakdown ?? { harvesting: 0, consistency: 0, telemetry: 0 };
+  const breakdown = insights?.scoreBreakdown ?? { harvesting: 0, telemetry: 0 };
   const stages = insights?.pipelineStages ?? [];
   const diagnosis = insights?.faultDiagnosis;
 
@@ -227,11 +227,10 @@ export function HardwarePipelineCard({
           </div>
         </div>
 
-        {/* 3 Sub-score Indicators (Flat inline hairline strip — always one line) */}
+        {/* 2 Sub-score Indicators (Flat inline hairline strip — always one line) */}
         <div className="flex flex-nowrap items-center divide-x divide-[var(--line)] shrink-0 overflow-x-auto no-scrollbar">
           {[
             { label: 'Power Output', val: breakdown.harvesting },
-            { label: 'Steadiness', val: breakdown.consistency },
             { label: 'Connection', val: breakdown.telemetry },
           ].map((item) => (
             <div

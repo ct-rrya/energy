@@ -284,14 +284,13 @@ export class PdfGeneratorService {
     if (health < 80) {
       const stages = [
         { name: 'footstep pads', score: Number(breakdown?.harvesting ?? 100), impact: 'footsteps may generate less power over time' },
-        { name: 'power storage part', score: Number(breakdown?.consistency ?? 100), impact: 'some of the energy we collect may go to waste before it can be used' },
         { name: 'Wi-Fi sensor', score: Number(breakdown?.telemetry ?? 100), impact: 'live dashboard updates may occasionally lag or drop' },
       ].sort((a, b) => a.score - b.score);
       const weakest = stages[0];
       healthMeaning =
         weakest.score < 70
           ? `However, the tile's ${weakest.name} is weakening—without a quick checkup, ${weakest.impact}.`
-          : 'However, energy output was slightly less steady than usual, so it is worth keeping an eye on during routine checks.';
+          : 'However, overall tile performance dipped slightly below optimal, so it is worth keeping an eye on during routine checks.';
     }
 
     this.drawInterpretationCallout(doc, `${outputMeaning} ${healthMeaning}`);
@@ -615,7 +614,7 @@ export class PdfGeneratorService {
     this.drawSectionHeading(doc, '4. TILE HARDWARE HEALTH CHECK');
 
     const insights = reportData.diagnosticInsights;
-    const breakdown = insights?.scoreBreakdown || { harvesting: 94, consistency: 92, telemetry: 95 };
+    const breakdown = insights?.scoreBreakdown || { harvesting: 94, telemetry: 95 };
     const radar = insights?.fatigueRadar;
     const latestTest = reportData.diagnosticTests?.[0];
     const packetCount = reportData?.kpis?.packetCount ?? 0;
@@ -634,10 +633,12 @@ export class PdfGeneratorService {
     const avgLat = reportData?.kpis?.avgLatencyMs ?? radar?.avgLatencyMs ?? 0;
 
     const piezoScore = Number(breakdown.harvesting ?? 94);
-    const capScore = Number(breakdown.consistency ?? 92);
     const espScore = Number(breakdown.telemetry ?? 95);
-    const hasCapFault = capScore < 50 || (capDelta !== null && capDelta < -1.5);
-    const hasAnyFault = piezoScore < 70 || capScore < 70 || espScore < 70 || hasCapFault;
+    const hasCapFault =
+      insights?.faultDiagnosis?.code === 'OPEN_LOAD_LOW_CURRENT' ||
+      (capDelta !== null && capDelta < -1.5);
+    const hasCapWarn = capDelta !== null && capDelta < -0.75;
+    const hasAnyFault = piezoScore < 70 || espScore < 70 || hasCapFault;
 
     const piezoFaultText =
       piezoScore < 50 || insights?.faultDiagnosis?.code === 'WEAK_PIEZO_OUTPUT'
@@ -647,16 +648,16 @@ export class PdfGeneratorService {
           : 'All footstep pads are responding normally';
 
     const capFaultText = hasCapFault
-      ? 'Losing stored charge too fast — check the storage capacitor, one-way diode, or wiring'
-      : insights?.faultDiagnosis?.code === 'OPEN_LOAD_LOW_CURRENT'
+      ? insights?.faultDiagnosis?.code === 'OPEN_LOAD_LOW_CURRENT'
         ? 'Very low power flow — check rectifier wires and sensor connections'
-        : capScore < 70 || (capDelta !== null && capDelta < -0.75)
-          ? 'Storage draining slightly faster than usual — keep watching on next checkup'
-          : 'Holding stored charge normally';
+        : 'Losing stored charge too fast — check the storage capacitor, one-way diode, or wiring'
+      : hasCapWarn
+        ? 'Storage draining slightly faster than usual — keep watching on next checkup'
+        : 'Holding stored charge normally';
 
     const capActionText = hasCapFault
       ? 'Have an electrician inspect soon'
-      : capScore < 70
+      : hasCapWarn
         ? 'Recheck on next Step Test'
         : 'Monitored automatically';
 
@@ -690,7 +691,11 @@ export class PdfGeneratorService {
       ],
       [
         'Power Storage (Capacitor)',
-        `${capScore} / 100 (${driftVal >= 0 ? '+' : ''}${driftVal}% change)`,
+        hasCapFault
+          ? 'Check Storage'
+          : hasCapWarn
+            ? `Watch (${driftVal >= 0 ? '+' : ''}${driftVal}% change)`
+            : `Normal (${driftVal >= 0 ? '+' : ''}${driftVal}% change)`,
         capFaultText,
         capActionText,
       ],
@@ -710,7 +715,7 @@ export class PdfGeneratorService {
     if (piezoScore >= 70) healthyNames.push('footstep pads');
     else flaggedNames.push('footstep pads');
 
-    if (capScore >= 70 && !(capDelta !== null && capDelta < -1.5)) healthyNames.push('power storage');
+    if (!hasCapFault && !hasCapWarn) healthyNames.push('power storage');
     else flaggedNames.push('power storage stage');
 
     if (espScore >= 70) healthyNames.push('Wi-Fi reporting');
@@ -740,9 +745,8 @@ export class PdfGeneratorService {
     const boxW = 499;
     const kpis = reportData.kpis || {};
     const insights = reportData.diagnosticInsights;
-    const breakdown = insights?.scoreBreakdown || { harvesting: 94, consistency: 92, telemetry: 95 };
+    const breakdown = insights?.scoreBreakdown || { harvesting: 94, telemetry: 95 };
     const piezoScore = Number(breakdown.harvesting ?? 94);
-    const capScore = Number(breakdown.consistency ?? 92);
     const espScore = Number(breakdown.telemetry ?? 95);
     const compositeHealth = Number(kpis.healthScore ?? insights?.healthScore ?? 94);
 
@@ -766,15 +770,11 @@ export class PdfGeneratorService {
     // Determine flagged subsystems so Section 5 NEVER contradicts Section 4 or says "No repair needed" when flagged
     const flaggedActions: string[] = [];
     const hasCriticalFault =
-      piezoScore < 50 || capScore < 50 || espScore < 50 || (capDelta !== null && capDelta < -1.5);
+      piezoScore < 50 || espScore < 50 || (capDelta !== null && capDelta < -1.5);
 
-    if (capScore < 50 || (capDelta !== null && capDelta < -1.5)) {
+    if (capDelta !== null && capDelta < -1.5) {
       flaggedActions.push(
-        `Have an electrician check the storage capacitor for leaks, test the one-way diode, and inspect the wiring (Power Storage scored ${capScore}/100${capDelta !== null ? ` and dropped ${Math.abs(capDelta).toFixed(5)} V` : ''}).`,
-      );
-    } else if (capScore < 70) {
-      flaggedActions.push(
-        `Check the power storage diode and capacitor connections (Power Storage scored ${capScore}/100).`,
+        `Have an electrician check the storage capacitor for leaks, test the one-way diode, and inspect the wiring (capacitor dropped ${Math.abs(capDelta).toFixed(5)} V).`,
       );
     }
     if (piezoScore < 70) {

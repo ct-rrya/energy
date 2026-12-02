@@ -79,7 +79,6 @@ export class DiagnosticInsightsResponseDto {
   @ApiProperty({ description: 'Sub-score breakdown (0-100 each)' })
   scoreBreakdown: {
     harvesting: number;
-    consistency: number;
     telemetry: number;
   };
 

@@ -13,7 +13,7 @@ describe('HealthMonitorService', () => {
   const baseHealthyInsights = () => ({
     healthScore: 92,
     status: 'healthy',
-    scoreBreakdown: { harvesting: 95, consistency: 90, telemetry: 91 },
+    scoreBreakdown: { harvesting: 95, telemetry: 91 },
     fatigueRadar: {
       baseline30dMWhPerStep: 0.01,
       recent7dMWhPerStep: 0.0098,
@@ -130,7 +130,7 @@ describe('HealthMonitorService', () => {
   it('triggers OUTPUT_DROP and TILE_HEALTH_DEGRADED when output drops >40% and a part score <70', async () => {
     const insights = baseHealthyInsights();
     insights.healthScore = 62;
-    insights.scoreBreakdown = { harvesting: 58, consistency: 65, telemetry: 88 };
+    insights.scoreBreakdown = { harvesting: 58, telemetry: 88 };
     insights.fatigueRadar.recent7dMWhPerStep = 0.005;
     insights.fatigueRadar.driftPercent = -50;
     mockDiagnosticsService.getDiagnosticInsights.mockResolvedValue(insights);

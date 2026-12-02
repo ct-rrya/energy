@@ -643,7 +643,6 @@ export class GeminiAIService {
     );
     const breakdown = reportData.diagnosticInsights?.scoreBreakdown || {
       harvesting: healthScore,
-      consistency: healthScore,
       telemetry: healthScore,
     };
     const cap = reportData.electricalTelemetry?.capacitorV;
@@ -668,7 +667,6 @@ Highest Power: ${peakPowerMW.toFixed(5)} mW
 Overall Tile Health Score: ${healthScore}/100
 Part Health Scores:
 - Footstep Pads (Piezo Array): ${breakdown.harvesting}/100
-- Power Storage (Capacitor): ${breakdown.consistency}/100
 - Wi-Fi Sensor (ESP32): ${breakdown.telemetry}/100
 Stored Power (Capacitor): ${capacitorLine}
 

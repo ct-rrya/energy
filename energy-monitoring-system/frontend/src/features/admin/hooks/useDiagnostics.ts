@@ -126,16 +126,15 @@ async function buildFallbackInsights(): Promise<DiagnosticInsights> {
     }));
 
   const harvesting = isOffline ? (latest ? 78 : 0) : driftStatus === 'degrading' ? 62 : 92;
-  const consistency = isOffline ? (latest ? 80 : 0) : 88;
   const telemetry = isOffline ? 35 : 95;
   const healthScore = latest
-    ? Math.round(harvesting * 0.45 + consistency * 0.25 + telemetry * 0.3)
+    ? Math.round(harvesting * 0.6 + telemetry * 0.4)
     : 0;
 
   return {
     healthScore,
     status: isOffline ? 'offline' : driftStatus === 'degrading' ? 'degraded' : 'healthy',
-    scoreBreakdown: { harvesting, consistency, telemetry },
+    scoreBreakdown: { harvesting, telemetry },
     pipelineStages: [
       {
         id: 'piezo',

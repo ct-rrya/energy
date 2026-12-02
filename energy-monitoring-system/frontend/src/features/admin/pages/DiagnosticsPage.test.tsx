@@ -84,7 +84,7 @@ describe('DiagnosticsPage', () => {
       data: {
         healthScore: 94,
         status: 'healthy',
-        scoreBreakdown: { harvesting: 95, consistency: 92, telemetry: 96 },
+        scoreBreakdown: { harvesting: 95, telemetry: 96 },
         pipelineStages: [],
         faultDiagnosis: {
           code: 'NOMINAL',

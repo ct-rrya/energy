@@ -27,7 +27,6 @@ export interface HealthCheckRunSummary {
   snapshot?: {
     healthScore: number;
     harvesting: number;
-    consistency: number;
     telemetry: number;
     driftPercent: number;
     hoursSinceLastReading: number | null;
@@ -226,9 +225,6 @@ export class HealthMonitorService {
     if ((scoreBreakdown?.harvesting ?? 100) < MIN_HEALTH_SCORE) {
       weakParts.push(`Footstep Pads (${scoreBreakdown.harvesting}/100)`);
     }
-    if ((scoreBreakdown?.consistency ?? 100) < MIN_HEALTH_SCORE) {
-      weakParts.push(`Power Storage (${scoreBreakdown.consistency}/100)`);
-    }
     if ((scoreBreakdown?.telemetry ?? 100) < MIN_HEALTH_SCORE) {
       weakParts.push(`Wi-Fi Sensor (${scoreBreakdown.telemetry}/100)`);
     }
@@ -236,7 +232,6 @@ export class HealthMonitorService {
     const lowestScore = Math.min(
       healthScore,
       scoreBreakdown?.harvesting ?? 100,
-      scoreBreakdown?.consistency ?? 100,
       scoreBreakdown?.telemetry ?? 100,
     );
 
@@ -262,7 +257,6 @@ export class HealthMonitorService {
         metrics: [
           { label: 'Overall Tile Health', value: `${healthScore}/100` },
           { label: 'Footstep Pads (Piezo)', value: `${scoreBreakdown?.harvesting ?? 0}/100` },
-          { label: 'Power Storage (Steadiness)', value: `${scoreBreakdown?.consistency ?? 0}/100` },
           { label: 'Wi-Fi Sensor (Connection)', value: `${scoreBreakdown?.telemetry ?? 0}/100` },
         ],
         metadata: {
@@ -324,7 +318,6 @@ export class HealthMonitorService {
       snapshot: {
         healthScore,
         harvesting: scoreBreakdown?.harvesting ?? 0,
-        consistency: scoreBreakdown?.consistency ?? 0,
         telemetry: scoreBreakdown?.telemetry ?? 0,
         driftPercent,
         hoursSinceLastReading,

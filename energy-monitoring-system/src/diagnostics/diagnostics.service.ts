@@ -527,7 +527,6 @@ export class DiagnosticsService {
     let voltageCount7d = 0;
     let currentSum7d = 0;
     let currentCount7d = 0;
-    const perStepSamples7d: number[] = [];
 
     for (const r of last7dActive) {
       const steps = r.stepCount ?? 0;
@@ -541,9 +540,6 @@ export class DiagnosticsService {
       if ((r.current ?? 0) > 0) {
         currentSum7d += r.current;
         currentCount7d += 1;
-      }
-      if (steps > 0 && energy > 0) {
-        perStepSamples7d.push(energy / steps);
       }
     }
 
@@ -566,22 +562,6 @@ export class DiagnosticsService {
       else if (driftPercent <= -10) driftStatus = 'watch';
       else if (driftPercent >= 10) driftStatus = 'improving';
       else driftStatus = 'stable';
-    }
-
-    // Consistency score from coefficient of variation on recent 7d per-step yields
-    let consistencyScore = 88;
-    if (perStepSamples7d.length >= 3) {
-      const mean =
-        perStepSamples7d.reduce((acc, v) => acc + v, 0) / perStepSamples7d.length;
-      if (mean > 0) {
-        const variance =
-          perStepSamples7d.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) /
-          perStepSamples7d.length;
-        const cv = Math.sqrt(variance) / mean;
-        consistencyScore = Math.max(25, Math.min(100, Math.round(100 - cv * 85)));
-      }
-    } else if (activeReadings.length === 0) {
-      consistencyScore = 0;
     }
 
     // Latency & signal quality stats (matching SignalQuality thresholds: >3s fair/poor)
@@ -776,7 +756,7 @@ export class DiagnosticsService {
         0,
         Math.min(
           100,
-          Math.round(harvestingScore * 0.45 + consistencyScore * 0.25 + telemetryScore * 0.3),
+          Math.round(harvestingScore * 0.6 + telemetryScore * 0.4),
         ),
       )
       : 0;
@@ -921,7 +901,6 @@ export class DiagnosticsService {
       status,
       scoreBreakdown: {
         harvesting: harvestingScore,
-        consistency: consistencyScore,
         telemetry: telemetryScore,
       },
       pipelineStages,

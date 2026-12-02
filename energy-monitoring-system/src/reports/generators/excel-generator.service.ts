@@ -494,14 +494,13 @@ export class ExcelGeneratorService {
       { width: 20 }, // F: Expected Baseline (µWh)
       { width: 16 }, // G: Performance (%)
       { width: 16 }, // H: Harvesting Score
-      { width: 16 }, // I: Consistency Score
-      { width: 20 }, // J: Composite Health (0-100)
-      { width: 34 }, // K: Fault-Signature Diagnosis
-      { width: 28 }, // L: Technician / Action Logged
-      { width: 11 }, // M: Status
+      { width: 20 }, // I: Composite Health (0-100)
+      { width: 34 }, // J: Fault-Signature Diagnosis
+      { width: 28 }, // K: Technician / Action Logged
+      { width: 11 }, // L: Status
     ];
 
-    sheet.mergeCells('A1:M1');
+    sheet.mergeCells('A1:L1');
     const titleCell = sheet.getCell('A1');
     titleCell.value = 'HARDWARE DIAGNOSTICS & FAULT-SIGNATURE AUDIT LOG (STEP BENCH & WEAR RADAR)';
     titleCell.font = { size: 12.5, bold: true, color: { argb: this.colors.white } };
@@ -509,9 +508,9 @@ export class ExcelGeneratorService {
     titleCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: this.colors.forestDark } };
     sheet.getRow(1).height = 26;
 
-    sheet.mergeCells('A2:M2');
+    sheet.mergeCells('A2:L2');
     const subCell = sheet.getCell('A2');
-    subCell.value = 'Tracks step test repeatability, 30-day baseline comparison, passive 7-day drift, and automated fault-signature classifications.';
+    subCell.value = 'Tracks step test results, 30-day baseline comparison, passive 7-day drift, and automated fault-signature classifications.';
     subCell.font = { size: 9.5, italic: true, color: { argb: this.colors.textMuted } };
     subCell.alignment = { horizontal: 'left', vertical: 'middle', indent: 1 };
     subCell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: this.colors.mintLight } };
@@ -526,7 +525,6 @@ export class ExcelGeneratorService {
       'Expected Baseline (µWh)',
       'Performance (%)',
       'Harvesting Score',
-      'Consistency Score',
       'Composite Health (0-100)',
       'Fault-Signature Diagnosis',
       'Technician / Action Logged',
@@ -539,14 +537,14 @@ export class ExcelGeneratorService {
       const cell = headerRow.getCell(i + 1);
       cell.value = h;
       cell.font = { size: 9, bold: true, color: { argb: this.colors.white } };
-      cell.alignment = { horizontal: i === 10 || i === 11 ? 'left' : 'center', vertical: 'middle' };
+      cell.alignment = { horizontal: i === 9 || i === 10 ? 'left' : 'center', vertical: 'middle' };
       cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: this.colors.forestMid } };
       this.applyThinBorder(cell);
     });
 
     const insights = reportData.diagnosticInsights;
     const tests: any[] = reportData.diagnosticTests || [];
-    const breakdown = insights?.scoreBreakdown || { harvesting: 94, consistency: 92, telemetry: 95 };
+    const breakdown = insights?.scoreBreakdown || { harvesting: 94, telemetry: 95 };
     const composite = insights?.healthScore ?? 94;
 
     const rowsToWrite: Array<any[]> = [];
@@ -568,7 +566,6 @@ export class ExcelGeneratorService {
         expectedUWh,
         perf,
         breakdown.harvesting,
-        breakdown.consistency,
         composite,
         isPass ? 'Healthy — Within 30-day baseline range' : `Attention — ${t.result}`,
         t.notes || `Verified by ${t.performedBy || 'Admin'}`,
@@ -589,7 +586,6 @@ export class ExcelGeneratorService {
         Number(((radar?.baseline30dMWhPerStep ?? 0) * 1000).toFixed(3)),
         Number((100 + (radar?.driftPercent ?? 0)).toFixed(1)),
         breakdown.harvesting,
-        breakdown.consistency,
         composite,
         insights.faultDiagnosis?.title || 'All checks normal',
         'Auto-logged by background diagnostics',
@@ -605,13 +601,13 @@ export class ExcelGeneratorService {
         const cell = row.getCell(cIdx + 1);
         cell.value = v;
         cell.alignment = {
-          horizontal: cIdx === 10 || cIdx === 11 ? 'left' : cIdx <= 2 || cIdx === 12 ? 'center' : 'right',
+          horizontal: cIdx === 9 || cIdx === 10 ? 'left' : cIdx <= 2 || cIdx === 11 ? 'center' : 'right',
           vertical: 'middle',
         };
         if (idx % 2 === 1) {
           cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: this.colors.zebra } };
         }
-        if (cIdx === 12) {
+        if (cIdx === 11) {
           const isPass = v === 'PASS';
           cell.font = { bold: true, color: { argb: isPass ? this.colors.passText : this.colors.warnText } };
           cell.fill = {

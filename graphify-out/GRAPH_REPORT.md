@@ -1,17 +1,17 @@
-# Graph Report - another - antigrav  (2026-12-01)
+# Graph Report - another - antigrav  (2026-12-02)
 
 ## Corpus Check
-- 687 files · ~2,476,292 words
+- 687 files · ~2,475,902 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 5, .css 4, .example 2)
 
 ## Summary
-- 5069 nodes · 10565 edges · 265 communities (190 shown, 75 thin omitted)
+- 5076 nodes · 10561 edges · 264 communities (185 shown, 79 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 466 edges (avg confidence: 0.87)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `c3b084aa`
+- Built from commit: `612030f7`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -19,21 +19,21 @@
 - devDependencies
 - dependencies
 - ref_components
-- feedback/feedback.service.ts
-- extractSafeIp
+- feedback.controller.ts
+- AuditService
 - @nestjs/swagger
 - ReportsService
 - useDiagnostics.ts
 - hero-dashboard.types.ts
-- analytics-reports.e2e-spec.ts
+- chat.controller.ts
 - EcoStepBleModal.test.tsx
 - MilestonesService
-- AdminChatController
-- @nestjs/common
+- UsersService
+- diagnostics.controller.ts
 - ref_contexts
 - admin-chat.service.ts
 - UserDocument
-- @tanstack/react-query
+- ref_api
 - frontend/package.json
 - dashboard.types.ts
 - react-dom
@@ -49,17 +49,17 @@
 - ChatPanel.tsx
 - Status Components Implementation
 - SensorMonitoringCard.tsx
-- feedback.controller.ts
+- UpdateMilestoneTargetsDto
 - Task 12 Implementation Verification
 - NotificationsService
 - @nestjs/config
-- ref_types
-- health-monitor.service.ts
+- client.ts
+- AlertType
 - CumulativeEnergyChart.tsx
 - EnergyService
-- reports/reports.service.ts
+- pdf-generator.service.ts
 - .sendMessage
-- AdminChatService
+- api/constants.ts
 - analytics/types/analytics.types.ts
 - Responsive Layout Implementation - Task 10.1
 - react-router-dom
@@ -72,7 +72,7 @@
 - ChatbotCoreService
 - notifications.service.ts
 - PdfGeneratorService
-- maintenance/maintenance.service.ts
+- @nestjs/mongoose
 - NotificationType
 - .changePassword
 - Task 1 Completion: Core Component Structure and Type Definitions
@@ -80,13 +80,13 @@
 - Task 12.1 Completion Report: Add Loading Skeletons for All Components
 - AnalyticsQueryDto
 - Global Manuscript Formatting Rules
-- extract.js
+- MiniTrendGraph.tsx
 - milestones/milestones.service.ts
 - DashboardGateway
 - dependencies
 - PublicController
 - TelemetryDisplay.tsx
-- AlertsPage.tsx
+- AlertsService
 - HealthService
 - compilerOptions
 - Architectural Decisions
@@ -96,14 +96,14 @@
 - Energy Monitoring System - Frontend
 - Hero Dashboard Component Structure
 - Task 4.1 Completion: MiniTrendGraph Component
-- ReadingSource
+- app.controller.ts
 - useMediaQuery
 - Task 10.2 Verification: Implement Message Display
 - `useMediaQuery`
 - diagnostic.types.ts
 - compilerOptions
 - AnalyticsService
-- AIInsightSection
+- CreateFeedbackDto
 - CumulativeEnergyChart Component
 - Recharts Tooltip Positioning Configuration
 - vitest
@@ -121,7 +121,7 @@
 - VisitorContext.tsx
 - Smart Footstep Energy Harvesting Monitoring System
 - AnalyticsController
-- reading-response.dto.ts
+- ConfirmDialog.tsx
 - chatbot-core.service.ts
 - IotController
 - MiniTrendGraph Lazy Loading Implementation
@@ -132,7 +132,7 @@
 - scripts
 - monitoring.types.ts
 - compilerOptions
-- ProfileCard.tsx
+- DiagnosticHistoryTable.tsx
 - DashboardController
 - 1. ESP32 Firmware Changes
 - app.module.ts
@@ -141,15 +141,15 @@
 - TurnstileWidget.tsx
 - ref_features
 - frontend/src/hooks/index.ts
-- ContentModerationService
+- RecordStepTestDto
 - ref_axios
 - DashboardService
 - services/feedback.service.ts
 - CustomDropdown
 - NotificationQueryDto
-- ReportType
-- notification-log.schema.ts
-- RecordDiagnosticTestDto
+- reports/reports.service.ts
+- services/alerts.service.ts
+- diagnostics/dto/index.ts
 - analytics.controller.ts
 - HealthMonitorService
 - UpdateMaintenanceDto
@@ -159,50 +159,50 @@
 - vite.config.ts
 - EnergyMilestoneEvent
 - NotificationsController
-- services/audit.service.ts
-- admin-chat-thread.schema.ts
+- ReportType
+- subscribers.module.ts
 - DateRangeLimitQueryDto
 - BleContext.tsx
 - EmailService
 - GeminiAIService
 - DiagnosticsService
-- content-moderation.service.ts
-- OptionalJwtAuthGuard
-- axios@^1.18.1
+- Button.tsx
+- LogsPage.tsx
+- CreateAlertDto
 - permissions.test.ts
-- cache-manager@^7.2.9
-- chatbot-core.service.ts
+- BatteryAlertEvent
+- knowledge-rag.service.ts
 - .delete
 - Toast.tsx
 - EcoChat Widget Redesign – Second Review
-- FirebaseService
-- joi
-- @nestjs/platform-express@^11.0.1
-- UsersService
+- http-exception.filter.ts
+- Badge.tsx
+- @nestjs/common
 - eslint.config.js
 - 5. Frontend Components
 - design-tokens.ts
 - frontend/src/types/index.ts
 - report.types.ts
-- @nestjs/platform-socket.io@^11.1.28
+- DashboardHeader.tsx
 - BroadcastMessageDto
 - DashboardPage.tsx
 - HourRangeSelector.tsx
 - SplashScreen.tsx
-- 7. Documentation
+- 5. Success & Error Responses
 - @nestjs/terminus@^11.1.1
-- resend
+- 10. Missing Implementation / Unresolved Questions
 - 8. Production Deployment Gaps
-- socket.io
+- firebase-admin
 - manifest.json
 - ErrorBoundary
 - .validateApiKey
-- @types/pdfkit@^0.17.6
-- @types/express@^5.0.0
-- 2. Backend Integration
-- 9. Backward Compatibility
+- @nestjs/axios@^4.0.1
+- @nestjs-modules/mailer@^3.0.2
+- pdfkit
+- reflect-metadata@^0.2.2
 - DiagnosticTestForm.tsx
-- 12. Design Review Findings: Resolution Summary
+- eslint-config-prettier@^10.0.1
+- tsconfig-paths@^4.2.0
 - EcoCard.tsx
 - scripts
 - validateSensorData
@@ -210,52 +210,47 @@
 - .loginWithAccessCode
 - EcoStepLogo.tsx
 - AIErrorType
-- accessibility-utils.ts
+- @types/bcrypt@^6.0.0
 - Technical Design: ESP32 Piezoelectric Footstep Energy Harvesting Integration
-- 4. Dashboard Gateway: WebSocket Events
+- @types/uuid@^10.0.0
 - energy-monitoring-report-2026-11-25-1795618222908_9ae57688.md
 - SensorsService
 - services/diagnostics.service.ts
 - frontend/src/types/auth.types.ts
 - frontend/src/types/energy.types.ts
 - frontend/src/types/sensor.types.ts
-- 8. Edge Cases and Error Handling
 - Phase 6 - New Analytics Service Methods
-- CardSkeleton.tsx
+- common/index.ts
 - Performance Considerations
 - Demo Data Cleanup Script
-- TurnstileModule
 - displayPreferences.ts
 - components/MetricCard.tsx
 - nest-cli.json
 - SubscribersService
 - LoadingSpinner.tsx
 - 3. **Authentication Architecture**
-- HeroEnergyCard.example.tsx
 - TestValidationDto
 - 🔧 Development Guidelines
 - 🐛 Troubleshooting
 - 🎨 Design System
 - vercel.json
-- frontend/src/api/services/analytics.service.ts
 - Technology Stack
 - Getting Started
 - services/reports.service.ts
 - react
 - response.interceptor.ts
 - frontend/tsconfig.json
-- CreateReadingDto
+- iot.controller.ts
 - AuditService
 - firebase
 - energy-response.dto.ts
 - useDeviceLayout.ts
 - sw.js
 - services/admin-management.service.ts
-- adminChat.service.ts
 - services/maintenance.service.ts
 - AlertsController
 - mongoose
-- common/index.ts
+- CustomRadio.tsx
 
 ## God Nodes (most connected - your core abstractions)
 1. `react` - 145 edges
@@ -278,84 +273,88 @@
   energy-monitoring-system/.agents/tasks/design-review.md → energy-monitoring-system/src/analytics/analytics.service.ts
 - `Verified Assumptions` --references--> `CreateReadingDto`  [INFERRED]
   energy-monitoring-system/.agents/tasks/design-review.md → energy-monitoring-system/src/iot/dto/create-reading.dto.ts
-- `Next Steps` --references--> `useLiveSensorData()`  [INFERRED]
-  energy-monitoring-system/frontend/src/features/dashboard/components/STATUS_COMPONENTS_README.md → energy-monitoring-system/frontend/src/features/dashboard/hooks/useLiveSensorData.ts
+- `Overview` --references--> `RateLimitGuard`  [INFERRED]
+  energy-monitoring-system/src/common/guards/README.md → energy-monitoring-system/src/common/guards/rate-limit.guard.ts
 
 ## Import Cycles
-- 2-file cycle: `energy-monitoring-system/src/dashboard/dashboard.module.ts -> energy-monitoring-system/src/iot/iot.module.ts -> energy-monitoring-system/src/dashboard/dashboard.module.ts`
-- 2-file cycle: `energy-monitoring-system/src/alerts/alerts.module.ts -> energy-monitoring-system/src/diagnostics/diagnostics.module.ts -> energy-monitoring-system/src/alerts/alerts.module.ts`
 - 2-file cycle: `energy-monitoring-system/src/dashboard/dashboard.service.ts -> energy-monitoring-system/src/iot/iot.service.ts -> energy-monitoring-system/src/dashboard/dashboard.service.ts`
+- 2-file cycle: `energy-monitoring-system/src/alerts/alerts.module.ts -> energy-monitoring-system/src/diagnostics/diagnostics.module.ts -> energy-monitoring-system/src/alerts/alerts.module.ts`
+- 2-file cycle: `energy-monitoring-system/src/dashboard/dashboard.module.ts -> energy-monitoring-system/src/iot/iot.module.ts -> energy-monitoring-system/src/dashboard/dashboard.module.ts`
 - 3-file cycle: `energy-monitoring-system/src/dashboard/dashboard.module.ts -> energy-monitoring-system/src/iot/iot.module.ts -> energy-monitoring-system/src/maintenance/maintenance.module.ts -> energy-monitoring-system/src/dashboard/dashboard.module.ts`
 
-## Communities (265 total, 75 thin omitted)
+## Communities (264 total, 79 thin omitted)
 
 ### Community 0 - "devDependencies"
 Cohesion: 0.05
-Nodes (39): devDependencies, eslint@^9.18.0, eslint-config-prettier@^10.0.1, @eslint/eslintrc@^3.2.0, @eslint/js@^9.18.0, eslint-plugin-prettier@^5.2.2, globals@^17.0.0, jest@^30.0.0 (+31 more)
+Nodes (37): devDependencies, @eslint/eslintrc@^3.2.0, @eslint/js@^9.18.0, eslint-plugin-prettier@^5.2.2, fast-check@^4.9.0, globals@^17.0.0, jest@^30.0.0, @nestjs/schematics@^11.0.0 (+29 more)
 
 ### Community 1 - "dependencies"
 Cohesion: 0.05
-Nodes (38): dependencies, bcrypt@^6.0.0, date-fns-tz@^3.2.0, exceljs@^4.4.0, firebase-admin@^14.5.0, groq-sdk@^1.6.0, helmet@^8.3.0, mongoose@^9.7.4 (+30 more)
+Nodes (38): dependencies, bcrypt@^6.0.0, cache-manager@^7.2.9, date-fns@^4.4.0, date-fns-tz@^3.2.0, exceljs@^4.4.0, @google/generative-ai@^0.24.1, joi@^18.2.3 (+30 more)
 
 ### Community 2 - "ref_components"
-Cohesion: 0.12
-Nodes (19): HistoricalDataRecord, HistoricalDataView(), HistoricalDataViewProps, ViewMode, AnalyticsPage(), CumulativeEnergyChart, EnergyPeriodChart, INTERVAL_OPTIONS (+11 more)
+Cohesion: 0.10
+Nodes (26): HistoricalDataRecord, HistoricalDataView(), HistoricalDataViewProps, ViewMode, AnalyticsPage(), CumulativeEnergyChart, EnergyPeriodChart, INTERVAL_OPTIONS (+18 more)
 
-### Community 3 - "feedback/feedback.service.ts"
+### Community 3 - "feedback.controller.ts"
+Cohesion: 0.11
+Nodes (22): CreateAnswerDto, UpdateFeedbackDto, UpvoteFeedbackDto, VoteFeedbackDto, FeedbackListQuery, FeedbackQuotaStatus, FeedbackStats, FeedbackTab (+14 more)
+
+### Community 4 - "AuditService"
 Cohesion: 0.08
-Nodes (15): CreateFeedbackDto, FeedbackListQuery, FeedbackQuotaStatus, FeedbackStats, FeedbackTab, Feedback, FeedbackAnswer, FeedbackAnswerRole (+7 more)
-
-### Community 4 - "extractSafeIp"
-Cohesion: 0.18
-Nodes (3): ApiResponse, DiagnosticsController, ReferenceConfigResponseDto
+Nodes (5): AuditService, AuditLogDocument, DiagnosticsController, DiagnosticBaselineResponseDto, DiagnosticInsightsResponseDto
 
 ### Community 5 - "@nestjs/swagger"
-Cohesion: 0.04
-Nodes (15): class-transformer@^0.5.1, class-validator@^0.15.1, AcknowledgeAlertDto, ResolveAlertDto, CreateReferenceConfigDto, DiagnosticBaselineResponseDto, DiagnosticHistoryQueryDto, DiagnosticHistoryResponseDto (+7 more)
+Cohesion: 0.05
+Nodes (14): class-transformer@^0.5.1, class-validator@^0.15.1, AcknowledgeAlertDto, ResolveAlertDto, AccessCodeLoginDto, AuthDataDto, AuthResponseDto, LoginDto (+6 more)
 
 ### Community 7 - "useDiagnostics.ts"
-Cohesion: 0.09
-Nodes (34): DiagnosticHistoryTable(), GroupedDailyTask, mockLinkClick, mockUseDiagnosticHistory, renderDiagnosticHistoryTable(), BenchEvaluation, BenchMode, BenchSample (+26 more)
+Cohesion: 0.11
+Nodes (29): BenchEvaluation, BenchMode, BenchSample, DiagnosticWorkbenchCard(), DiagnosticWorkbenchCardProps, FatigueDriftRadarCard(), FatigueDriftRadarCardProps, formatRelativeTime() (+21 more)
 
 ### Community 8 - "hero-dashboard.types.ts"
-Cohesion: 0.13
-Nodes (28): GraphSkeleton(), GraphSkeletonProps, hero-dashboard.types.ts, Type Definitions, validation.types.ts, generateSampleData(), MiniTrendGraphExamples(), MiniTrendGraphLazyExample() (+20 more)
+Cohesion: 0.20
+Nodes (21): hero-dashboard.types.ts, Type Definitions, validation.types.ts, Type Definitions (3 files), AIInsightSectionProps, EnhancedDashboardHeaderProps, EnhancedDashboardMetrics, HeroEnergyCardProps (+13 more)
 
-### Community 9 - "analytics-reports.e2e-spec.ts"
-Cohesion: 0.19
-Nodes (5): AppModule, ChatMessage, ChatSession, @nestjs/testing, supertest
+### Community 9 - "chat.controller.ts"
+Cohesion: 0.11
+Nodes (6): ChatResponseDto, SendMessageDto, RateLimitGuard, createMockContext(), createMockRequest(), @nestjs/throttler
 
 ### Community 10 - "EcoStepBleModal.test.tsx"
 Cohesion: 0.06
 Nodes (33): EcoStepBleButton(), EcoStepBleButtonProps, EcoStepBleModal(), EcoStepBleModalContent(), EcoStepBleModalProps, mockConnect, mockConnectSimulated, mockDisconnect (+25 more)
 
 ### Community 11 - "MilestonesService"
-Cohesion: 0.06
-Nodes (8): IsMax6DecimalsConstraint, UpdateMilestoneTargetsDto, WeeklyTargetsDto, MilestonesController, MilestonesService, MonthlyMilestonesResponse, round6(), MilestoneTargetDocument
+Cohesion: 0.10
+Nodes (4): MilestonesController, MilestonesService, MonthlyMilestonesResponse, round6()
 
-### Community 13 - "@nestjs/common"
-Cohesion: 0.06
-Nodes (29): PageViewDto, CreateAuditLogDto, LogAuditOptions, QueryAuditLogsDto, AUDIT_ACTIONS, AUDIT_MODULES, AuditLog, AuditLogSchema (+21 more)
+### Community 12 - "UsersService"
+Cohesion: 0.11
+Nodes (4): AuthService, JwtPayload, JwtStrategy, UsersService
+
+### Community 13 - "diagnostics.controller.ts"
+Cohesion: 0.10
+Nodes (15): PageViewDto, CreateAuditLogDto, LogAuditOptions, QueryAuditLogsDto, AUDIT_ACTIONS, AUDIT_MODULES, AuditLog, AuditLogSchema (+7 more)
 
 ### Community 14 - "ref_contexts"
-Cohesion: 0.04
-Nodes (50): ConfirmDialog(), ConfirmDialogProps, ConfirmVariant, EcoEmptyStateProps, EmptyState(), EmptyStateProps, MOCK_NOTIFICATIONS, Notification (+42 more)
+Cohesion: 0.06
+Nodes (29): PublicUserBannerProps, Input, InputProps, RESEARCH_TEAM, SYSTEM_HIGHLIGHTS, TeamMember, SuggestedActionsProps, DashboardCard() (+21 more)
 
 ### Community 15 - "admin-chat.service.ts"
-Cohesion: 0.18
-Nodes (11): PublicAdminChatSettings, UpdateAdminChatSettingsPayload, AdminChatSettings, AdminChatSettingsDocument, AdminChatSettingsSchema, CannedReplyItem, CannedReplySubdoc, CannedReplySubdocSchema (+3 more)
+Cohesion: 0.12
+Nodes (16): PublicAdminChatSettings, UpdateAdminChatSettingsPayload, ChatModule, AdminChatSettings, AdminChatSettingsDocument, AdminChatSettingsSchema, CannedReplyItem, CannedReplySubdoc (+8 more)
 
 ### Community 16 - "UserDocument"
-Cohesion: 0.19
+Cohesion: 0.23
 Nodes (4): CurrentUser, TurnstileSkipIfAuthenticated(), FeedbackController, UserDocument
 
-### Community 17 - "@tanstack/react-query"
-Cohesion: 0.07
-Nodes (25): AccessCodeDisplayModal(), AccessCodeDisplayModalProps, ConfirmationModal(), ConfirmationModalProps, CreateAdminModal(), CreateAdminModalProps, AdminManagementPage(), formatManilaDateTime() (+17 more)
+### Community 17 - "ref_api"
+Cohesion: 0.08
+Nodes (22): AlertCard(), AlertCardProps, AlertDetailsDialog(), AlertDetailsDialogProps, SeverityBadge(), SeverityBadgeProps, useAlertActions(), useAlerts() (+14 more)
 
 ### Community 18 - "frontend/package.json"
 Cohesion: 0.06
-Nodes (45): devDependencies, axe-core@^4.13.0, @axe-core/react@^4.13.0, eslint@^10.6.0, @eslint/js@^10.0.1, globals@^17.7.0, jest-axe@^11.0.0, jsdom@^29.1.1 (+37 more)
+Nodes (47): postcss@^8.5.19, devDependencies, axe-core@^4.13.0, @axe-core/react@^4.13.0, eslint@^10.6.0, @eslint/js@^10.0.1, globals@^17.7.0, jest-axe@^11.0.0 (+39 more)
 
 ### Community 19 - "dashboard.types.ts"
 Cohesion: 0.15
@@ -363,7 +362,7 @@ Nodes (14): ConnectionIndicator(), ConnectionIndicatorProps, MobileEnergyHarvest
 
 ### Community 20 - "react-dom"
 Cohesion: 0.11
-Nodes (17): App(), queryClient, formatEstimatedResume(), MaintenanceOverlay(), isTourCompleted(), markTourCompleted(), TargetRect, TourStep (+9 more)
+Nodes (17): App(), queryClient, isTourCompleted(), markTourCompleted(), TargetRect, TourStep, VISITOR_TOUR_STEPS, VisitorOnboardingTour() (+9 more)
 
 ### Community 21 - ".getHistoricalAnalysis"
 Cohesion: 0.16
@@ -386,16 +385,16 @@ Cohesion: 0.10
 Nodes (37): AdminMilestonesModal(), AdminMilestonesModalProps, getCalendarWeekCount(), round6(), MilestoneCelebrationModal(), MilestoneCelebrationModalProps, getMilestoneEmojiMeta(), getWeekDisplayLabel() (+29 more)
 
 ### Community 27 - "iot.service.ts"
-Cohesion: 0.08
-Nodes (8): ConnectionAuthenticatedEventDto, NewReadingEventDto, PowerAlertEventDto, SensorOfflineEventDto, SensorOnlineEventDto, SensorUpdateEventDto, StatisticsUpdateEventDto, FirebaseModule
+Cohesion: 0.05
+Nodes (17): args, CleanupStats, options, mongoose, ConnectionAuthenticatedEventDto, NewReadingEventDto, PowerAlertEventDto, SensorOfflineEventDto (+9 more)
 
 ### Community 28 - "EcoStep Energy Monitoring System - Comprehensive System Analysis Report"
-Cohesion: 0.04
-Nodes (49): 10. Configuration Summary, 10. Missing Implementation / Unresolved Questions, 11. Next Steps, 11. Proposed ECOSTEP_HARDWARE_API_HANDOFF.md Contents, 12. Support & Contact, 3. Configuration Key Inventory, 4. File Inventory for Hardware Team, 5. Success & Error Responses (+41 more)
+Cohesion: 0.05
+Nodes (39): 10. Configuration Summary, 11. Next Steps, 11. Proposed ECOSTEP_HARDWARE_API_HANDOFF.md Contents, 12. Support & Contact, 3. Configuration Key Inventory, 4. File Inventory for Hardware Team, 5. Testing Status, 6. ESP32 Arduino Code Example (+31 more)
 
 ### Community 29 - "dashboard/components/index.ts"
-Cohesion: 0.07
-Nodes (33): DashboardHeaderProps, formatLastActivity(), SystemStatusInfo(), SystemStatusInfoProps, SystemStatusType, DashboardSkeleton(), DataFetchError(), DataFetchErrorProps (+25 more)
+Cohesion: 0.08
+Nodes (28): DashboardSkeleton(), DataFetchError(), DataFetchErrorProps, EmptyDashboard(), EmptyDashboardProps, MetricsColumn, SensorNodesEmptyState(), SensorNodesEmptyStateProps (+20 more)
 
 ### Community 30 - "ChatPanel.tsx"
 Cohesion: 0.06
@@ -409,53 +408,57 @@ Nodes (42): Accessibility, Animation, ARIA Labels, Breakpoints, Build Output, Bu
 Cohesion: 0.10
 Nodes (25): DeviceStatusBadge(), DeviceStatusBadgeProps, ReadingDisplay(), ReadingDisplayProps, SignalQualityIndicator(), SignalQualityIndicatorProps, BatteryIndicator(), BatteryIndicatorProps (+17 more)
 
-### Community 33 - "feedback.controller.ts"
-Cohesion: 0.24
-Nodes (7): CreateAnswerDto, UpdateFeedbackDto, UpvoteFeedbackDto, VoteFeedbackDto, FeedbackStatus, OPEN, RESOLVED
+### Community 33 - "UpdateMilestoneTargetsDto"
+Cohesion: 0.17
+Nodes (3): IsMax6DecimalsConstraint, UpdateMilestoneTargetsDto, WeeklyTargetsDto
 
 ### Community 34 - "Task 12 Implementation Verification"
 Cohesion: 0.05
 Nodes (40): 1. Component Error Flow, 1. DashboardErrorBoundary Component ✅, 1. MetricCardSkeleton Component ✅, 2. Data Fetch Error Flow, 2. DataFetchError Component ✅, 2. SystemStatusCardSkeleton Component ✅, 3. StepActivityCardSkeleton Component ✅, 3. WebSocket Disconnection Flow (+32 more)
 
-### Community 35 - "NotificationsService"
-Cohesion: 0.15
-Nodes (3): BatteryAlertEvent, BatteryEventListener, NotificationsService
-
 ### Community 36 - "@nestjs/config"
-Cohesion: 0.08
-Nodes (10): AppController, AppService, envValidationSchema, HealthModule, getUptimeHealthPayload(), registerUptimeHealthRoute(), DispatchResult, UptimeHealthResponse (+2 more)
+Cohesion: 0.09
+Nodes (13): AIProvider, GEMINI, GROQ, envValidationSchema, EmailModule, COMPACT_PROFANITY_TERMS, KEYBOARD_SMASH_SEQUENCES, MASKED_PROFANITY_PATTERNS (+5 more)
 
-### Community 37 - "ref_types"
-Cohesion: 0.07
-Nodes (22): apiClient, ANALYTICS_ENDPOINTS, AUTH_ENDPOINTS, DASHBOARD_ENDPOINTS, ENERGY_ENDPOINTS, HEALTH_ENDPOINTS, QUERY_KEYS, REPORTS_ENDPOINTS (+14 more)
+### Community 37 - "client.ts"
+Cohesion: 0.05
+Nodes (26): apiClient, AdminChatMessage, adminChatService, AdminChatSettings, AdminChatThread, AdminThreadsListResponse, CannedReplyItem, analyticsService (+18 more)
 
-### Community 38 - "health-monitor.service.ts"
-Cohesion: 0.06
-Nodes (28): AlertsService, CreateAlertDto, HealthCheckRunSummary, HealthMonitorStatus, Alert, AlertDocument, AlertSchema, AlertSeverity (+20 more)
+### Community 38 - "AlertType"
+Cohesion: 0.15
+Nodes (13): AlertType, BATTERY_CRITICAL, BATTERY_LOW, CURRENT_THRESHOLD, DATABASE_CONNECTION, DEVICE_COMMUNICATION, ENERGY_MILESTONE, OUTPUT_DROP (+5 more)
 
 ### Community 39 - "CumulativeEnergyChart.tsx"
-Cohesion: 0.11
-Nodes (45): ChartCardSkeleton(), ChartCardSkeletonProps, ChartContainer(), ChartEmptyState(), ChartErrorState(), ChartLoadingState(), BaseChartProps, ChartContainerProps (+37 more)
+Cohesion: 0.12
+Nodes (44): ChartCardSkeleton(), ChartCardSkeletonProps, ChartContainer(), ChartEmptyState(), ChartErrorState(), ChartLoadingState(), BaseChartProps, ChartContainerProps (+36 more)
 
-### Community 41 - "reports/reports.service.ts"
+### Community 40 - "EnergyService"
 Cohesion: 0.15
-Nodes (6): AccessibilityIssue, AuditReport, ReportQuotaInfo, ReportVisitorContext, Report, ReportSchema
+Nodes (3): buildHourRangeExpr(), parseHourParam(), EnergyService
+
+### Community 41 - "pdf-generator.service.ts"
+Cohesion: 0.17
+Nodes (5): AccessibilityIssue, AuditReport, fs, html, match
 
 ### Community 42 - ".sendMessage"
 Cohesion: 0.05
-Nodes (5): ChatController, SendMessageDto, SessionManager, TurnstileGuard, TurnstileService
+Nodes (11): uuid@^14.0.2, ChatController, ChatMessage, ChatSession, SessionManager, TURNSTILE_SKIP_IF_AUTH_KEY, TurnstileGuard, TurnstileModule (+3 more)
+
+### Community 43 - "api/constants.ts"
+Cohesion: 0.16
+Nodes (11): ANALYTICS_ENDPOINTS, AUTH_ENDPOINTS, DASHBOARD_ENDPOINTS, ENERGY_ENDPOINTS, HEALTH_ENDPOINTS, QUERY_KEYS, REPORTS_ENDPOINTS, SENSOR_ENDPOINTS (+3 more)
 
 ### Community 44 - "analytics/types/analytics.types.ts"
-Cohesion: 0.09
-Nodes (19): SummaryCard(), SummaryCardProps, SummaryGrid(), SummaryGridProps, AnalyticsQuery, ChartConfig, ChartDataPoint, DashboardAnalytics (+11 more)
+Cohesion: 0.07
+Nodes (25): HistoricalDataRecord, MetricCardConfig, MobileAnalyticsDashboardProps, MobileAnalyticsPeriod, SummaryCard(), SummaryCardProps, SummaryGrid(), SummaryGridProps (+17 more)
 
 ### Community 45 - "Responsive Layout Implementation - Task 10.1"
 Cohesion: 0.05
 Nodes (36): 1. ElectricalMetricsGrid.tsx, 2. MetricCard.tsx, 3. DashboardHeader.tsx, 4. SystemStatusCard.tsx, Accessibility Features, Breakpoint Specifications, Browser Testing, Bundle Impact (+28 more)
 
 ### Community 46 - "react-router-dom"
-Cohesion: 0.03
-Nodes (46): MobileBottomNavProps, NavItem, MobileHeaderProps, ALL_NAV_ITEMS, MobileNavDrawerProps, NavItem, MonitoringNav(), Navigation() (+38 more)
+Cohesion: 0.04
+Nodes (40): formatEstimatedResume(), MaintenanceOverlay(), MobileBottomNavProps, NavItem, MobileHeaderProps, ALL_NAV_ITEMS, MobileNavDrawerProps, NavItem (+32 more)
 
 ### Community 47 - "Chart Components Accessibility Verification"
 Cohesion: 0.06
@@ -478,12 +481,12 @@ Cohesion: 0.06
 Nodes (32): Accessibility, Browser Compatibility, Conclusion, Created, Created Components, Created Components, Data Validation Rules, Error Handling and Loading States Implementation (+24 more)
 
 ### Community 54 - "notifications.service.ts"
-Cohesion: 0.23
-Nodes (5): SensorOfflineEvent, SensorOnlineEvent, SystemAlertEvent, SensorEventListener, @nestjs/event-emitter
+Cohesion: 0.18
+Nodes (6): SensorOfflineEvent, SensorOnlineEvent, SystemAlertEvent, SensorEventListener, NotificationLog, NotificationLogSchema
 
-### Community 56 - "maintenance/maintenance.service.ts"
-Cohesion: 0.32
-Nodes (4): PublicMaintenanceState, MaintenanceState, MaintenanceStateDocument, MaintenanceStateSchema
+### Community 56 - "@nestjs/mongoose"
+Cohesion: 0.16
+Nodes (14): AlertsModule, HealthCheckRunSummary, HealthMonitorStatus, AlertDocument, AlertSchema, AlertSeverity, CRITICAL, INFO (+6 more)
 
 ### Community 57 - "NotificationType"
 Cohesion: 0.20
@@ -513,33 +516,29 @@ Nodes (4): AnalyticsQueryDto, TimeSeriesDataPointDto, TimeSeriesDto, TimeSeriesS
 Cohesion: 0.29
 Nodes (6): 1. Page Setup & Typography, 2. Titles & Headings, 3. Figures, 4. Tables, 5. Front Matter & Back Matter, Global Manuscript Formatting Rules
 
-### Community 64 - "extract.js"
-Cohesion: 0.50
-Nodes (3): fs, html, match
+### Community 64 - "MiniTrendGraph.tsx"
+Cohesion: 0.29
+Nodes (7): GraphSkeleton(), GraphSkeletonProps, generateSampleData(), MiniTrendGraphExamples(), MiniTrendGraphLazyExample(), MiniTrendGraphLazy, MiniTrendGraph
 
 ### Community 65 - "milestones/milestones.service.ts"
-Cohesion: 0.17
-Nodes (12): MilestoneComparison, MilestoneComparisonCategory, MilestoneLifecycleState, MilestoneProgressItem, MonthlyConfigurationPolicy, MilestoneCorrectionLog, MilestonePeriodKey, MilestoneTarget (+4 more)
+Cohesion: 0.09
+Nodes (22): @nestjs/cache-manager@^12.0.0, ChatbotResponse, ChatChannel, MessageContext, QuickReply, RangeStatistics, MilestoneComparison, MilestoneComparisonCategory (+14 more)
 
 ### Community 66 - "DashboardGateway"
-Cohesion: 0.09
-Nodes (3): WebSocket Connection Management, AlertEventsListener, DashboardGateway
+Cohesion: 0.06
+Nodes (5): WebSocket Connection Management, AlertEventsListener, AdminChatController, AdminChatService, DashboardGateway
 
 ### Community 67 - "dependencies"
 Cohesion: 0.06
-Nodes (32): dependencies, axios@^1.18.1, date-fns@^4.4.0, dompurify@^3.4.15, focus-trap-react@^12.0.3, @hookform/resolvers@^5.4.0, katex@^0.18.10, lodash-es@^4.18.1 (+24 more)
+Nodes (32): dependencies, axios@^1.18.1, clsx@^2.1.1, date-fns@^4.4.0, dompurify@^3.4.15, focus-trap-react@^12.0.3, @hookform/resolvers@^5.4.0, katex@^0.18.10 (+24 more)
 
 ### Community 69 - "TelemetryDisplay.tsx"
 Cohesion: 0.10
 Nodes (20): formatTimeAgo(), MetricCard(), MetricCardProps, TelemetryDisplay(), TelemetryDisplayProps, api, ApiError, chat (+12 more)
 
-### Community 70 - "AlertsPage.tsx"
-Cohesion: 0.26
-Nodes (11): AlertCard(), AlertCardProps, AlertDetailsDialog(), AlertDetailsDialogProps, SeverityBadge(), SeverityBadgeProps, useAlertActions(), useAlerts() (+3 more)
-
 ### Community 71 - "HealthService"
-Cohesion: 0.12
-Nodes (10): DatabaseHealthDto, HealthCheckResponseDto, HealthStatus, DEGRADED, HEALTHY, UNHEALTHY, MemoryHealthDto, SystemInfoDto (+2 more)
+Cohesion: 0.09
+Nodes (15): DatabaseHealthDto, HealthCheckResponseDto, HealthStatus, DEGRADED, HEALTHY, UNHEALTHY, MemoryHealthDto, SystemInfoDto (+7 more)
 
 ### Community 72 - "compilerOptions"
 Cohesion: 0.07
@@ -550,8 +549,8 @@ Cohesion: 0.08
 Nodes (26): 10. **TypeScript Configuration**, 1. **Feature-First Architecture**, 2. **Separation of Concerns**, 4. **API Layer Design**, 5. **State Management Strategy**, 6. **Routing Architecture**, 7. **Layout System**, 8. **Design System (Tailwind CSS v4)** (+18 more)
 
 ### Community 74 - "utils.ts"
-Cohesion: 0.12
-Nodes (15): clsx@^2.1.1, tailwind-merge@^3.6.0, calculateTrend(), ConditionalTrendExample(), EnergyTrendExample(), HeroCardTrendExample(), OptimizedTrendExample(), SafeTrendExample() (+7 more)
+Cohesion: 0.13
+Nodes (13): tailwind-merge@^3.6.0, calculateTrend(), ConditionalTrendExample(), EnergyTrendExample(), HeroCardTrendExample(), OptimizedTrendExample(), SafeTrendExample(), TrendCalculation (+5 more)
 
 ### Community 76 - "lib/validateSensorData.ts"
 Cohesion: 0.40
@@ -568,10 +567,6 @@ Nodes (24): calculateTrend.ts, Color System, Component Files, Component Hierarch
 ### Community 79 - "Task 4.1 Completion: MiniTrendGraph Component"
 Cohesion: 0.08
 Nodes (24): Build Status, Code Quality, Core Functionality, Created, Data Structure, Dependencies, Documentation, Example File (+16 more)
-
-### Community 80 - "ReadingSource"
-Cohesion: 0.21
-Nodes (5): ReadingQueryDto, StatisticsQueryDto, ReadingSource, HARDWARE, MOCK
 
 ### Community 81 - "useMediaQuery"
 Cohesion: 0.26
@@ -593,21 +588,17 @@ Nodes (23): ActiveDiagnosticSession, CompleteDailyDiagnosticRequest, CompleteDai
 Cohesion: 0.08
 Nodes (23): compilerOptions, allowArbitraryExtensions, allowImportingTsExtensions, baseUrl, erasableSyntaxOnly, ignoreDeprecations, jsx, lib (+15 more)
 
-### Community 87 - "AIInsightSection"
-Cohesion: 0.28
-Nodes (10): AIInsightSection, BasicInsightExample(), DarkModeComparisonExample(), HeroCardIntegrationExample(), LoadingStateExample(), NoDataExample(), ResponsiveTypographyExample(), TruncatedInsightExample() (+2 more)
-
 ### Community 88 - "CumulativeEnergyChart Component"
-Cohesion: 0.09
-Nodes (22): Accessibility, Build Verification, Color Palette, Component Structure, Core Functionality, Cumulative Calculation Algorithm, CumulativeEnergyChart Component, Dependencies (+14 more)
+Cohesion: 0.10
+Nodes (20): Accessibility, Build Verification, Color Palette, Component Structure, Core Functionality, Cumulative Calculation Algorithm, CumulativeEnergyChart Component, Dependencies (+12 more)
 
 ### Community 89 - "Recharts Tooltip Positioning Configuration"
 Cohesion: 0.09
 Nodes (22): 1. Recharts Tooltip Props, 2. CustomChartTooltip Enhancements, Browser Compatibility, Change Log, Chart-Specific Configurations, Configuration Details, CumulativeEnergyChart (AreaChart), EnergyPeriodChart (BarChart) (+14 more)
 
 ### Community 90 - "vitest"
-Cohesion: 0.05
-Nodes (29): Coords, InfoTooltip(), InfoTooltipProps, Badge(), BadgeProps, BadgeShape, BadgeVariant, BadgeExamples() (+21 more)
+Cohesion: 0.04
+Nodes (42): Coords, InfoTooltip(), InfoTooltipProps, mockUseTheme, mockUseAuth, CATEGORY_OPTIONS, FeedbackPage(), FOLDER_TABS (+34 more)
 
 ### Community 91 - "useKeyboardShortcut.ts"
 Cohesion: 0.60
@@ -615,7 +606,7 @@ Nodes (4): KeyboardShortcut, useEnterKey(), useEscapeKey(), useKeyboardShortcut(
 
 ### Community 93 - "Design Review: ESP32 Piezoelectric Footstep Energy Harvesting Integration"
 Cohesion: 0.08
-Nodes (24): Additional Observations, Areas of Concern, Conclusion, Design Review: ESP32 Piezoelectric Footstep Energy Harvesting Integration, Executive Summary, HIGH #1: Unverified Method — `sensorsService.updateLastSeen()`, HIGH #2: Missing Dependency — ScheduleModule Not Imported, HIGH Severity Findings (+16 more)
+Nodes (23): Additional Observations, Areas of Concern, Conclusion, Design Review: ESP32 Piezoelectric Footstep Energy Harvesting Integration, Executive Summary, HIGH #2: Missing Dependency — ScheduleModule Not Imported, HIGH Severity Findings, MEDIUM #4: Unspecified Behavior — Frontend TanStack Query Retry Logic (+15 more)
 
 ### Community 94 - "StatusIndicator"
 Cohesion: 0.17
@@ -653,9 +644,9 @@ Nodes (15): generateRandomNickname(), getOrCreateVisitorId(), getStoredVisitorNi
 Cohesion: 0.10
 Nodes (20): Admin-Only Access, API Documentation, API Endpoints, API Standards, Author, Contributing, Development Principles, Environment Variables (+12 more)
 
-### Community 105 - "reading-response.dto.ts"
-Cohesion: 0.17
-Nodes (10): ApiKey, CreateReadingResponseDto, PaginatedReadingsResponseDto, ReadingResponseDto, ReadingStatisticsResponseDto, SignalQuality, EXCELLENT, FAIR (+2 more)
+### Community 105 - "ConfirmDialog.tsx"
+Cohesion: 0.29
+Nodes (7): ConfirmDialog(), ConfirmDialogProps, ConfirmVariant, Dialog(), DialogFooter(), DialogFooterProps, DialogProps
 
 ### Community 106 - "chatbot-core.service.ts"
 Cohesion: 0.21
@@ -675,7 +666,7 @@ Nodes (15): Build for Production, Code Quality Standards, Development Workflow, 
 
 ### Community 111 - "energy-monitoring-system/package.json"
 Cohesion: 0.08
-Nodes (24): author, date-fns@^4.4.0, @google/generative-ai@^0.24.1, @nestjs/cli@^11.0.0, @nestjs/websockets@^11.1.28, description, fast-check@^4.9.0, prettier@^3.4.2 (+16 more)
+Nodes (24): author, axios@^1.18.1, groq-sdk@^1.6.0, helmet@^8.3.0, @nestjs/cli@^11.0.0, passport@^0.7.0, @types/pdfkit@^0.17.6, description (+16 more)
 
 ### Community 113 - "scripts"
 Cohesion: 0.11
@@ -689,29 +680,33 @@ Nodes (16): BluetoothStatus, CapacitorMeasurement, DataSource, DataSourceLabel, 
 Cohesion: 0.12
 Nodes (16): compilerOptions, allowImportingTsExtensions, erasableSyntaxOnly, lib, module, moduleDetection, noEmit, noFallthroughCasesInSwitch (+8 more)
 
-### Community 116 - "ProfileCard.tsx"
-Cohesion: 0.35
-Nodes (8): ChangePasswordCard(), ProfileCard(), ProfileCardProps, PROFILE_QUERY_KEY, useChangePassword(), useProfile(), useUpdateProfile(), ProfilePage()
+### Community 116 - "DiagnosticHistoryTable.tsx"
+Cohesion: 0.29
+Nodes (7): DiagnosticHistoryTable(), GroupedDailyTask, mockLinkClick, mockUseDiagnosticHistory, renderDiagnosticHistoryTable(), useDailyTaskHistory(), useDiagnosticHistory()
 
 ### Community 118 - "1. ESP32 Firmware Changes"
 Cohesion: 0.22
 Nodes (9): 1.1. Hardware Constants (No Changes Needed), 1.2. Global Variables Declaration (Addresses MEDIUM #5), 1.3. WiFi Configuration and Auto-Reconnect, 1.4. NTP Time Synchronization, 1.5. Initialization in setup() (Addresses MEDIUM #5), 1.6. HTTP POST to Backend, 1.7. HTTP Retry Logic (Addresses MEDIUM #8), 1.8. Integration with Existing Piezo Detection (+1 more)
 
 ### Community 119 - "app.module.ts"
-Cohesion: 0.06
-Nodes (30): HIGH #3: Ambiguous — AnalyticsService Not Injected in DashboardService, AdminManagementModule, AiModule, AlertsModule, AnalyticsModule, AuditModule, AuthModule, ChatModule (+22 more)
+Cohesion: 0.09
+Nodes (17): HIGH #3: Ambiguous — AnalyticsService Not Injected in DashboardService, AiModule, AnalyticsModule, ChatbotModule, DashboardModule, DiagnosticsModule, EnergyModule, FeedbackModule (+9 more)
 
 ### Community 120 - "DashboardErrorBoundary"
 Cohesion: 0.22
 Nodes (3): DashboardErrorBoundary, DashboardErrorBoundaryProps, DashboardErrorBoundaryState
+
+### Community 121 - "AlertQueryDto"
+Cohesion: 0.12
+Nodes (5): AlertQueryDto, AlertStatus, ACKNOWLEDGED, ACTIVE, RESOLVED
 
 ### Community 122 - "TurnstileWidget.tsx"
 Cohesion: 0.22
 Nodes (8): loadTurnstileScript(), TURNSTILE_SITE_KEY, TurnstileApi, TurnstileRenderOptions, TurnstileWidget, TurnstileWidgetHandle, TurnstileWidgetProps, Window
 
 ### Community 123 - "ref_features"
-Cohesion: 0.08
-Nodes (35): EnergyRangeOverride, PeriodFilter, useEnergyByPeriod(), PowerRangeOverride, TimeFilter, usePowerGeneration(), useTimeSeriesData(), UseTimeSeriesDataParams (+27 more)
+Cohesion: 0.06
+Nodes (42): Data Flow, Requirement 5: Cumulative Energy Generated Chart, Requirements Mapping, ChartsLayoutContainer(), useChartRealTimeUpdates(), EnergyRangeOverride, PeriodFilter, useEnergyByPeriod() (+34 more)
 
 ### Community 124 - "frontend/src/hooks/index.ts"
 Cohesion: 0.48
@@ -729,13 +724,17 @@ Nodes (21): createFeedback(), createFeedbackAnswer(), CreateFeedbackPayload, Fee
 Cohesion: 0.22
 Nodes (9): CustomDropdown(), handleKeyDown(), handleSelect(), scrollToOption(), CustomDropdownProps, DropdownOption, MonthDropdown(), MonthDropdownProps (+1 more)
 
-### Community 131 - "ReportType"
-Cohesion: 0.14
-Nodes (15): ReportResponseDto, ReportsListResponseDto, ReportFormat, EXCEL, PDF, ReportSummary, ReportType, CUSTOM (+7 more)
+### Community 130 - "NotificationQueryDto"
+Cohesion: 0.13
+Nodes (6): NotificationQueryDto, NotificationStatus, DELIVERED, FAILED, PENDING, SENT
 
-### Community 132 - "notification-log.schema.ts"
-Cohesion: 0.20
-Nodes (7): NotificationLog, NotificationLogSchema, NotificationStatus, DELIVERED, FAILED, PENDING, SENT
+### Community 131 - "reports/reports.service.ts"
+Cohesion: 0.18
+Nodes (10): ReportResponseDto, ReportsListResponseDto, ReportQuotaInfo, ReportVisitorContext, Report, ReportFormat, EXCEL, PDF (+2 more)
+
+### Community 133 - "diagnostics/dto/index.ts"
+Cohesion: 0.06
+Nodes (13): CreateReferenceConfigDto, DiagnosticHistoryResponseDto, DailyFatiguePointDto, ElectricalSnapshotDto, FatigueRadarDto, FaultDiagnosisDto, FaultSeverity, FaultSignatureCode (+5 more)
 
 ### Community 134 - "analytics.controller.ts"
 Cohesion: 0.14
@@ -746,20 +745,20 @@ Cohesion: 0.14
 Nodes (14): Development Roadmap, 📋 Phase 10: Subscribers Module, 📋 Phase 11: Notifications Module, 📋 Phase 12: Reports Module, 📋 Phase 13: Testing, 📋 Phase 14: Deployment, ✅ Phase 1: Project Initialization (COMPLETED), ✅ Phase 2: Authentication Module (COMPLETED) (+6 more)
 
 ### Community 139 - "RateLimitGuard"
-Cohesion: 0.15
-Nodes (12): Configuration, Controller-Level, Environment Variables, Error Response, IP Extraction, Notes, RateLimitGuard, Requirements (+4 more)
+Cohesion: 0.14
+Nodes (13): Configuration, Controller-Level, Environment Variables, Error Response, IP Extraction, Notes, Overview, RateLimitGuard (+5 more)
 
 ### Community 140 - "vite.config.ts"
 Cohesion: 0.15
 Nodes (12): vite@^8.1.1, vite-plugin-svgr@^5.2.0, @vitejs/plugin-react@^6.0.3, execFileAsync, LaptopWifiNetwork, parseLinuxNmcliOutput(), parseMacAirportOutput(), parseWindowsNetshOutput() (+4 more)
 
-### Community 143 - "services/audit.service.ts"
-Cohesion: 0.29
-Nodes (6): AuditCategoryCounts, AuditLogItem, AuditLogsResponse, AuditMetaResponse, auditService, QueryAuditLogsParams
+### Community 143 - "ReportType"
+Cohesion: 0.22
+Nodes (9): ReportType, CUSTOM, DAILY, ENERGY_MONITORING, HISTORICAL_ANALYTICS, MONTHLY, SYSTEM_DIAGNOSTICS, SYSTEM_SUMMARY (+1 more)
 
-### Community 144 - "admin-chat-thread.schema.ts"
-Cohesion: 0.38
-Nodes (4): AdminChatMessage, AdminChatMessageSchema, AdminChatThread, AdminChatThreadSchema
+### Community 144 - "subscribers.module.ts"
+Cohesion: 0.33
+Nodes (3): Subscriber, SubscriberSchema, SubscribersModule
 
 ### Community 145 - "DateRangeLimitQueryDto"
 Cohesion: 0.22
@@ -769,21 +768,21 @@ Nodes (3): DateRangeLimitQueryDto, DateRangeQueryDto, LimitQueryDto
 Cohesion: 0.28
 Nodes (6): BleContext, BleContextValue, BleProvider(), loadSavedBleDevice(), persistSavedBleDevice(), SAVED_BLE_DEVICE_STORAGE_KEY
 
-### Community 149 - "DiagnosticsService"
-Cohesion: 0.15
-Nodes (3): DiagnosticsService, ActiveDiagnosticSession, DailyDiagnosticTask
+### Community 150 - "Button.tsx"
+Cohesion: 0.32
+Nodes (6): EmptyState(), EmptyStateProps, Button, ButtonProps, ButtonSize, ButtonVariant
 
-### Community 150 - "content-moderation.service.ts"
-Cohesion: 0.29
-Nodes (6): COMPACT_PROFANITY_TERMS, KEYBOARD_SMASH_SEQUENCES, MASKED_PROFANITY_PATTERNS, ModerationContext, PROFANITY_TERMS, PROMO_SPAM_PATTERNS
+### Community 151 - "LogsPage.tsx"
+Cohesion: 0.39
+Nodes (6): CustomSelect(), CustomSelectOption, formatCategorySubtitle(), formatEventTitle(), formatManilaDateParts(), LogsPage()
 
 ### Community 153 - "permissions.test.ts"
 Cohesion: 0.40
 Nodes (9): canAccessFeature(), FeaturePermissions, getPermissions(), getUserPermissions(), getUserRole(), isAdmin(), isPublic(), mockAdminUser (+1 more)
 
-### Community 155 - "chatbot-core.service.ts"
-Cohesion: 0.07
-Nodes (20): @nestjs/cache-manager@^12.0.0, AIProvider, GEMINI, GROQ, ChatbotResponse, ChatChannel, MessageContext, QuickReply (+12 more)
+### Community 155 - "knowledge-rag.service.ts"
+Cohesion: 0.24
+Nodes (5): ECOSTEP_BRAIN_KNOWLEDGE, RetrievedChunk, KnowledgeChunk, KnowledgeChunkDocument, KnowledgeChunkSchema
 
 ### Community 157 - "Toast.tsx"
 Cohesion: 0.24
@@ -793,9 +792,13 @@ Nodes (9): listeners, removeToast(), Toast(), ToastContainer(), ToastMessage, To
 Cohesion: 0.18
 Nodes (10): Accessibility, API contract and session management, EcoChat Widget Redesign – Second Review, Error handling, File map, Full diff, High-level view, Input behavior (+2 more)
 
-### Community 162 - "UsersService"
-Cohesion: 0.05
-Nodes (19): DEFAULT_TERM_MONTHS, INACTIVE_DAYS, MAX_ADMIN_SLOTS, AuthService, AccessCodeLoginDto, AuthDataDto, AuthResponseDto, LoginDto (+11 more)
+### Community 161 - "Badge.tsx"
+Cohesion: 0.38
+Nodes (5): Badge(), BadgeProps, BadgeShape, BadgeVariant, BadgeExamples()
+
+### Community 162 - "@nestjs/common"
+Cohesion: 0.07
+Nodes (21): AdminManagementModule, DEFAULT_TERM_MONTHS, INACTIVE_DAYS, MAX_ADMIN_SLOTS, AppModule, AuditModule, AuthModule, bootstrap() (+13 more)
 
 ### Community 163 - "eslint.config.js"
 Cohesion: 0.24
@@ -817,8 +820,12 @@ Nodes (6): ApiError, PaginatedResponse, ChangePasswordDto, UpdateProfileDto, Use
 Cohesion: 0.20
 Nodes (9): AvailableReportTypesResponse, GenerateReportDto, Report, ReportFormat, ReportFormatInfo, ReportsListResponse, ReportSummary, ReportType (+1 more)
 
+### Community 168 - "DashboardHeader.tsx"
+Cohesion: 0.40
+Nodes (5): DashboardHeaderProps, formatLastActivity(), SystemStatusInfo(), SystemStatusInfoProps, SystemStatusType
+
 ### Community 170 - "DashboardPage.tsx"
-Cohesion: 0.12
+Cohesion: 0.11
 Nodes (26): Requirement 9.2: API Endpoint Reuse ✅, DashboardHeader, EcoStepAtAGlance(), EcoStepAtAGlanceProps, HeroPowerCard, HowHarvestingWorksCard(), MobileEnergyHarvestingDashboard(), useDashboardMetrics() (+18 more)
 
 ### Community 171 - "HourRangeSelector.tsx"
@@ -829,9 +836,13 @@ Nodes (7): formatHourRangeLabel(), formatHourShort(), HOUR_OPTIONS, HourRange, H
 Cohesion: 0.29
 Nodes (6): CELLS, SplashScreen(), SplashScreenProps, TileConfig, TILES, useSafeIsFetching()
 
-### Community 173 - "7. Documentation"
+### Community 173 - "5. Success & Error Responses"
 Cohesion: 0.40
-Nodes (5): 7.1. Piezoelectric Setup Guide, 7.2. ESP32 Piezo Guide, 7.3. API Piezo Endpoints, 7.4. Architecture Overview Update, 7. Documentation
+Nodes (5): 5. Success & Error Responses, Error Response - Authentication Failed (HTTP 401), Error Response - Server Error (HTTP 500), Error Response - Validation Failed (HTTP 400), Success Response (HTTP 201 Created)
+
+### Community 175 - "10. Missing Implementation / Unresolved Questions"
+Cohesion: 0.50
+Nodes (4): 10. Missing Implementation / Unresolved Questions, Blocking Integration Issues, Non-Blocking Production Gaps, Unresolved Questions
 
 ### Community 176 - "8. Production Deployment Gaps"
 Cohesion: 0.33
@@ -849,21 +860,9 @@ Nodes (3): ErrorBoundary, ErrorBoundaryProps, ErrorBoundaryState
 Cohesion: 0.47
 Nodes (5): 2. Sensor Auto-Provisioning Status, Current Implementation, Gap Analysis, Recommended Implementation, User Requirement: Auto-Provisioning on System Administrator Account
 
-### Community 184 - "2. Backend Integration"
-Cohesion: 0.40
-Nodes (5): 2.1. Create Piezo Reading DTO, 2.2. New Piezo Endpoint, 2.3. IoT Module: Add ScheduleModule (Addresses HIGH #2), 2.4. IoT Service: Piezo Reading Handler, 2. Backend Integration
-
-### Community 185 - "9. Backward Compatibility"
-Cohesion: 0.40
-Nodes (5): 9.1. Database Schema, 9.2. API Endpoints, 9.3. WebSocket Events, 9.4. Frontend Components, 9. Backward Compatibility
-
 ### Community 186 - "DiagnosticTestForm.tsx"
-Cohesion: 0.12
+Cohesion: 0.13
 Nodes (17): DiagnosticTestForm(), diagnosticTestSchema, ReferenceConfigForm(), referenceConfigSchema, mockCreateMutateAsync, mockShowToast, mockUseCreateReferenceConfig, mockUseReferenceConfig (+9 more)
-
-### Community 188 - "12. Design Review Findings: Resolution Summary"
-Cohesion: 0.50
-Nodes (4): 12. Design Review Findings: Resolution Summary, HIGH Severity Findings, MEDIUM Severity Findings, NIT Severity Findings
 
 ### Community 190 - "scripts"
 Cohesion: 0.25
@@ -885,25 +884,17 @@ Nodes (7): EcoStepBrandLockup(), EcoStepBrandLockupProps, EcoStepLogo(), EcoStep
 Cohesion: 0.25
 Nodes (8): AIErrorType, AUTH_ERROR, INVALID_REQUEST, QUOTA_EXCEEDED, RATE_LIMIT, SERVER_ERROR, TIMEOUT, UNKNOWN
 
-### Community 201 - "accessibility-utils.ts"
-Cohesion: 0.36
-Nodes (8): AccessibilityAuditOptions, getContrastRatio(), getRelativeLuminance(), hexToRgb(), meetsWCAGAA(), runAccessibilityAudit(), testAccessibility(), jest-axe
-
 ### Community 202 - "Technical Design: ESP32 Piezoelectric Footstep Energy Harvesting Integration"
-Cohesion: 0.22
-Nodes (8): 10.1. ESP32 Firmware Testing, 10.3. Frontend Testing, 10. Testing Strategy, 13. Assumptions, 3. Analytics Service: Piezo Statistics, 6. Configuration (.env), Overview, Technical Design: ESP32 Piezoelectric Footstep Energy Harvesting Integration
-
-### Community 203 - "4. Dashboard Gateway: WebSocket Events"
-Cohesion: 0.50
-Nodes (4): 4.1. Dashboard Module: Import AnalyticsModule (Addresses HIGH #3), 4.2. Dashboard Gateway: Add broadcastPiezoStats Method, 4.3. Dashboard Service: Inject AnalyticsService and Add Cron Job (Addresses HIGH #3), 4. Dashboard Gateway: WebSocket Events
+Cohesion: 0.06
+Nodes (35): 10.1. ESP32 Firmware Testing, 10.3. Frontend Testing, 10. Testing Strategy, 12. Design Review Findings: Resolution Summary, 13. Assumptions, 2.1. Create Piezo Reading DTO, 2.2. New Piezo Endpoint, 2.3. IoT Module: Add ScheduleModule (Addresses HIGH #2) (+27 more)
 
 ### Community 206 - "energy-monitoring-report-2026-11-25-1795618222908_9ae57688.md"
 Cohesion: 0.50
 Nodes (3): Sheet: Diagnostics Audit Log, Sheet: Executive & Hourly Summary, Sheet: Raw ESP32 Telemetry
 
 ### Community 208 - "SensorsService"
-Cohesion: 0.06
-Nodes (13): CreateSensorDto, SensorResponseDto, SensorWithApiKeyResponseDto, UpdateSensorDto, SensorDocument, SensorMetadata, SensorStatus, ACTIVE (+5 more)
+Cohesion: 0.05
+Nodes (15): HIGH #1: Unverified Method — `sensorsService.updateLastSeen()`, Recommended Test Additions, CreateSensorDto, SensorResponseDto, SensorWithApiKeyResponseDto, UpdateSensorDto, SensorDocument, SensorMetadata (+7 more)
 
 ### Community 209 - "services/diagnostics.service.ts"
 Cohesion: 0.18
@@ -921,17 +912,13 @@ Nodes (6): ConnectivityStatus, EnergyReading, EnergyStatistics, MonitoringMetric
 Cohesion: 0.33
 Nodes (6): CreateSensorDto, Sensor, SensorMetadata, SensorStatus, SensorWithApiKey, UpdateSensorDto
 
-### Community 213 - "8. Edge Cases and Error Handling"
-Cohesion: 0.50
-Nodes (4): 8.1. ESP32 Edge Cases, 8.2. Backend Edge Cases, 8.3. Frontend Edge Cases, 8. Edge Cases and Error Handling
-
 ### Community 215 - "Phase 6 - New Analytics Service Methods"
 Cohesion: 0.50
 Nodes (3): Note:, Phase 6 - New Analytics Service Methods, Public Methods to Add:
 
-### Community 216 - "CardSkeleton.tsx"
-Cohesion: 0.50
-Nodes (4): CardSkeleton(), CardSkeletonProps, GridSkeleton(), GridSkeletonProps
+### Community 216 - "common/index.ts"
+Cohesion: 0.18
+Nodes (6): CardSkeleton(), CardSkeletonProps, GridSkeleton(), GridSkeletonProps, EcoEmptyStateProps, EcoPageHeaderProps
 
 ### Community 218 - "Performance Considerations"
 Cohesion: 0.67
@@ -965,10 +952,6 @@ Nodes (3): FullPageLoading(), LoadingSpinner(), LoadingSpinnerProps
 Cohesion: 0.40
 Nodes (5): 3. **Authentication Architecture**, Auth Flow, Protected Routes, Token Storage, Token Validation
 
-### Community 239 - "HeroEnergyCard.example.tsx"
-Cohesion: 0.36
-Nodes (11): HeroEnergyCardAllExamples(), HeroEnergyCardDecreasedExample(), HeroEnergyCardEmptyExample(), HeroEnergyCardErrorExample(), HeroEnergyCardHighValueExample(), HeroEnergyCardLoadingExample(), HeroEnergyCardMinimalTrendExample(), HeroEnergyCardNoComparisonExample() (+3 more)
-
 ### Community 241 - "TestValidationDto"
 Cohesion: 0.07
 Nodes (13): AppConfigDto, ConfigResponseDto, ConfigStatusDto, DatabaseConfigDto, IotConfigDto, JwtConfigDto, MessengerConfigDto, NotificationsConfigDto (+5 more)
@@ -989,10 +972,6 @@ Nodes (4): Color Palette, Components, 🎨 Design System, Typography
 Cohesion: 0.50
 Nodes (3): headers, rewrites, $schema
 
-### Community 258 - "frontend/src/api/services/analytics.service.ts"
-Cohesion: 0.17
-Nodes (4): analyticsService, HistoricalAnalysisRequest, HistoricalAnalysisResponse, HistoricalMetrics
-
 ### Community 259 - "Technology Stack"
 Cohesion: 0.50
 Nodes (4): Backend, Frontend (Coming Soon), Hardware, Technology Stack
@@ -1006,16 +985,20 @@ Cohesion: 0.22
 Nodes (5): generateReport(), getReportQuota(), getVisitorHeaders(), ReportQuota, reportsService
 
 ### Community 262 - "react"
-Cohesion: 0.08
-Nodes (16): EnergyConsumptionChartProps, EnergyDataPoint, HeroCardSkeleton, HeroPowerCardProps, TrendIndicatorExample(), TrendIndicator, LandingNav(), LandingNavProps (+8 more)
+Cohesion: 0.05
+Nodes (37): EnergyConsumptionChartProps, EnergyDataPoint, MOCK_NOTIFICATIONS, Notification, AIInsightSection, BasicInsightExample(), DarkModeComparisonExample(), HeroCardIntegrationExample() (+29 more)
 
 ### Community 267 - "response.interceptor.ts"
 Cohesion: 0.25
 Nodes (4): rxjs@^7.8.1, Response, ResponseInterceptor, rxjs
 
+### Community 269 - "iot.controller.ts"
+Cohesion: 0.06
+Nodes (18): ApiKey, CreatePiezoReadingDto, CreateReadingDto, ReadingQueryDto, StatisticsQueryDto, CreateReadingResponseDto, PaginatedReadingsResponseDto, ReadingResponseDto (+10 more)
+
 ### Community 270 - "AuditService"
-Cohesion: 0.11
-Nodes (5): AuditController, LogsController, AuditService, AuditLogDocument, Roles()
+Cohesion: 0.16
+Nodes (3): AuditController, LogsController, Roles()
 
 ### Community 272 - "firebase"
 Cohesion: 0.33
@@ -1033,41 +1016,33 @@ Nodes (5): BREAKPOINTS, DeviceLayout, DeviceLayoutState, getLayoutFromWidth(), u
 Cohesion: 0.25
 Nodes (7): Administrator, AdministratorStats, adminManagementService, CreateAdministratorDto, CreateAdministratorResponse, ResetAccessCodeResponse, UpdateAdministratorStatusDto
 
-### Community 368 - "adminChat.service.ts"
-Cohesion: 0.29
-Nodes (6): AdminChatMessage, adminChatService, AdminChatSettings, AdminChatThread, AdminThreadsListResponse, CannedReplyItem
-
 ### Community 430 - "services/maintenance.service.ts"
 Cohesion: 0.29
 Nodes (4): DEFAULT_MAINTENANCE_STATE, maintenanceService, MaintenanceState, UpdateMaintenancePayload
 
 ### Community 460 - "mongoose"
-Cohesion: 0.05
-Nodes (36): args, CleanupStats, options, mongoose, ActiveDiagnosticSessionDto, CompleteDailyDiagnosticDto, DailyDiagnosticTaskResponseDto, DailyFatiguePointDto (+28 more)
-
-### Community 466 - "common/index.ts"
-Cohesion: 0.25
-Nodes (3): CustomRadioProps, RadioOption, EcoPageHeaderProps
+Cohesion: 0.07
+Nodes (25): ActiveDiagnosticSessionDto, CompleteDailyDiagnosticDto, DailyDiagnosticTaskResponseDto, ActiveDiagnosticSession, DailyDiagnosticTask, DailyDiagnosticTaskDocument, DailyDiagnosticTaskSchema, DailyDiagnosticTaskStatus (+17 more)
 
 ## Knowledge Gaps
-- **96 isolated node(s):** `EXCELLENT`, `FAIR`, `GOOD`, `POOR`, `EXCEL` (+91 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2235 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **75 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **96 isolated node(s):** `GEMINI`, `GROQ`, `QUOTA_EXCEEDED`, `RATE_LIMIT`, `SERVER_ERROR` (+91 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 2244 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **79 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `react` connect `react` to `CustomDropdown`, `ref_components`, `useDiagnostics.ts`, `hero-dashboard.types.ts`, `EcoStepBleModal.test.tsx`, `ref_contexts`, `@tanstack/react-query`, `frontend/package.json`, `BleContext.tsx`, `react-dom`, `Component-by-Component Verification`, `AdminMilestonesModal.tsx`, `Toast.tsx`, `ChatPanel.tsx`, `dashboard/components/index.ts`, `SensorMonitoringCard.tsx`, `CumulativeEnergyChart.tsx`, `DashboardPage.tsx`, `HourRangeSelector.tsx`, `SplashScreen.tsx`, `analytics/types/analytics.types.ts`, `react-router-dom`, `EcoSidebar.tsx`, `ErrorBoundary`, `DiagnosticTestForm.tsx`, `EcoCard.tsx`, `useDeviceLayout.ts`, `dependencies`, `TelemetryDisplay.tsx`, `AlertsPage.tsx`, `EcoStepLogo.tsx`, `utils.ts`, `useMediaQuery`, `AIInsightSection`, `vitest`, `useKeyboardShortcut.ts`, `HardwareStatusContext.tsx`, `components/MetricCard.tsx`, `VisitorContext.tsx`, `ProfileCard.tsx`, `DashboardErrorBoundary`, `TurnstileWidget.tsx`, `ref_features`, `frontend/src/hooks/index.ts`?**
-  _High betweenness centrality (0.147) - this node is a cross-community bridge._
-- **What connects `EXCELLENT`, `FAIR`, `GOOD` to the rest of the system?**
+- **Why does `react` connect `react` to `CustomDropdown`, `ref_components`, `useDiagnostics.ts`, `EcoStepBleModal.test.tsx`, `ref_contexts`, `ref_api`, `frontend/package.json`, `BleContext.tsx`, `react-dom`, `Button.tsx`, `LogsPage.tsx`, `Component-by-Component Verification`, `AdminMilestonesModal.tsx`, `Toast.tsx`, `ChatPanel.tsx`, `dashboard/components/index.ts`, `SensorMonitoringCard.tsx`, `Badge.tsx`, `CumulativeEnergyChart.tsx`, `DashboardHeader.tsx`, `DashboardPage.tsx`, `HourRangeSelector.tsx`, `SplashScreen.tsx`, `analytics/types/analytics.types.ts`, `react-router-dom`, `EcoSidebar.tsx`, `ErrorBoundary`, `DiagnosticTestForm.tsx`, `EcoCard.tsx`, `useDeviceLayout.ts`, `MiniTrendGraph.tsx`, `dependencies`, `TelemetryDisplay.tsx`, `EcoStepLogo.tsx`, `utils.ts`, `useMediaQuery`, `common/index.ts`, `vitest`, `useKeyboardShortcut.ts`, `HardwareStatusContext.tsx`, `components/MetricCard.tsx`, `VisitorContext.tsx`, `ConfirmDialog.tsx`, `DiagnosticHistoryTable.tsx`, `DashboardErrorBoundary`, `TurnstileWidget.tsx`, `ref_features`, `frontend/src/hooks/index.ts`?**
+  _High betweenness centrality (0.163) - this node is a cross-community bridge._
+- **What connects `GEMINI`, `GROQ`, `QUOTA_EXCEEDED` to the rest of the system?**
   _96 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `devDependencies` be split into smaller, more focused modules?**
-  _Cohesion score 0.05128205128205128 - nodes in this community are weakly interconnected._
-- **Why does `@nestjs/common` connect `@nestjs/common` to `dependencies`, `feedback/feedback.service.ts`, `analytics.controller.ts`, `analytics-reports.e2e-spec.ts`, `response.interceptor.ts`, `admin-chat.service.ts`, `content-moderation.service.ts`, `iot.service.ts`, `chatbot-core.service.ts`, `energy-response.dto.ts`, `feedback.controller.ts`, `UsersService`, `@nestjs/config`, `health-monitor.service.ts`, `reports/reports.service.ts`, `notifications.service.ts`, `maintenance/maintenance.service.ts`, `milestones/milestones.service.ts`, `mongoose`, `SensorsService`, `reading-response.dto.ts`, `energy-monitoring-system/package.json`, `app.module.ts`?**
-  _High betweenness centrality (0.123) - this node is a cross-community bridge._
+  _Cohesion score 0.05405405405405406 - nodes in this community are weakly interconnected._
+- **Why does `@nestjs/common` connect `@nestjs/common` to `dependencies`, `feedback.controller.ts`, `reports/reports.service.ts`, `@nestjs/swagger`, `analytics.controller.ts`, `chat.controller.ts`, `response.interceptor.ts`, `UsersService`, `diagnostics.controller.ts`, `iot.controller.ts`, `admin-chat.service.ts`, `subscribers.module.ts`, `knowledge-rag.service.ts`, `iot.service.ts`, `energy-response.dto.ts`, `http-exception.filter.ts`, `@nestjs/config`, `pdf-generator.service.ts`, `.sendMessage`, `notifications.service.ts`, `@nestjs/mongoose`, `milestones/milestones.service.ts`, `HealthService`, `mongoose`, `app.controller.ts`, `SensorsService`, `energy-monitoring-system/package.json`, `app.module.ts`?**
+  _High betweenness centrality (0.106) - this node is a cross-community bridge._
 - **Should `dependencies` be split into smaller, more focused modules?**
   _Cohesion score 0.05263157894736842 - nodes in this community are weakly interconnected._
-- **Why does `ApiResponse` connect `extractSafeIp` to `MilestonesService`, `NotificationsController`, `UserDocument`, `.getHistoricalAnalysis`, `.updateState`, `.delete`, `frontend/src/types/index.ts`, `EnergyService`, `BroadcastMessageDto`, `.sendMessage`, `.changePassword`, `AlertsController`, `PublicController`, `.loginWithAccessCode`, `HealthService`, `SensorsService`, `EnergyController`, `AnalyticsController`, `reading-response.dto.ts`, `SubscribersService`, `IotController`, `TestValidationDto`, `DashboardController`, `AlertQueryDto`?**
-  _High betweenness centrality (0.068) - this node is a cross-community bridge._
+- **Why does `ApiResponse` connect `AnalyticsController` to `AuditService`, `MilestonesService`, `NotificationsController`, `UserDocument`, `.getHistoricalAnalysis`, `.updateState`, `.delete`, `frontend/src/types/index.ts`, `EnergyService`, `BroadcastMessageDto`, `.sendMessage`, `.changePassword`, `AlertsController`, `PublicController`, `.loginWithAccessCode`, `HealthService`, `SensorsService`, `EnergyController`, `SubscribersService`, `IotController`, `TestValidationDto`, `DashboardController`, `AlertQueryDto`?**
+  _High betweenness centrality (0.080) - this node is a cross-community bridge._
 - **Should `ref_components` be split into smaller, more focused modules?**
-  _Cohesion score 0.1206896551724138 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.09871794871794871 - nodes in this community are weakly interconnected._

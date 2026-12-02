@@ -42,7 +42,6 @@ export interface BenchSample {
 interface BenchEvaluation {
   meanMWh: number;
   peakMWh: number;
-  consistencyScore: number;
   benchHealthScore: number;
   sampleCount: number;
   electricalHint: string;
@@ -118,30 +117,19 @@ export function DiagnosticWorkbenchCard({ onOpenHistory }: DiagnosticWorkbenchCa
       const meanMWh = values.reduce((a, b) => a + b, 0) / values.length;
       const peakMWh = Math.max(...values);
 
-      // Consistency score (100% for single sample, CV-based for multi-sample)
-      let consistencyScore = 100;
-      if (values.length >= 2 && meanMWh > 0) {
-        const variance =
-          values.reduce((acc, v) => acc + Math.pow(v - meanMWh, 2), 0) / values.length;
-        const cv = Math.sqrt(variance) / meanMWh;
-        consistencyScore = Math.max(20, Math.min(100, Math.round(100 - cv * 100)));
-      }
-
       // Quick electrical sanity check across captured samples
       const vSamples = captured.filter((s) => s.voltageV !== undefined);
       const maxV = vSamples.reduce((m, s) => Math.max(m, s.voltageV ?? 0), 0);
       const maxI = vSamples.reduce((m, s) => Math.max(m, s.currentMA ?? 0), 0);
-      let electricalHint = 'Electrical readings look clean and steady across all steps.';
+      let electricalHint = 'Electrical readings look clean across all captured steps.';
       if (vSamples.length > 0 && maxV >= 1.5 && maxI < 0.05) {
         electricalHint = 'Voltage showed up, but almost no current flowed — check the current sensor terminals and load wiring.';
       } else if (vSamples.length > 0 && maxV < 0.05 && meanMWh < minAcceptable) {
         electricalHint = 'Almost no voltage measured — check the wires between the floor pads and the rectifier board.';
-      } else if (consistencyScore < 70 && values.length >= 2) {
-        electricalHint = 'Readings jumped up and down between steps — check for a loose wire or uneven pad under the tile.';
       }
 
       const sourceSummary = Array.from(new Set(captured.map((s) => s.source))).join('+');
-      const notes = `Bench Test (${captured.length} sample${captured.length > 1 ? 's' : ''}, ${sourceSummary}) • Peak ${peakMWh.toFixed(5)} mWh • Consistency ${consistencyScore}%`;
+      const notes = `Bench Test (${captured.length} sample${captured.length > 1 ? 's' : ''}, ${sourceSummary}) • Peak ${peakMWh.toFixed(5)} mWh`;
 
       let stepResult: StepTestResult;
       let dailyCheckMarked = false;
@@ -160,15 +148,13 @@ export function DiagnosticWorkbenchCard({ onOpenHistory }: DiagnosticWorkbenchCa
         });
       }
 
-      // Compute 0-100 Bench Health Score combining baseline closeness + consistency
+      // Compute 0-100 Bench Health Score based on baseline closeness
       const deviationAbs = Math.abs(stepResult.deviationPercentage || 0);
-      const outputScore = Math.max(15, Math.min(100, Math.round(100 - Math.max(0, deviationAbs - 10) * 1.4)));
-      const benchHealthScore = Math.round(outputScore * 0.65 + consistencyScore * 0.35);
+      const benchHealthScore = Math.max(15, Math.min(100, Math.round(100 - Math.max(0, deviationAbs - 10) * 1.4)));
 
       setEvaluation({
         meanMWh,
         peakMWh,
-        consistencyScore,
         benchHealthScore,
         sampleCount: captured.length,
         electricalHint,
@@ -651,7 +637,7 @@ export function DiagnosticWorkbenchCard({ onOpenHistory }: DiagnosticWorkbenchCa
               </button>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)] border-y border-[var(--line)]">
+            <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[var(--line)] border-y border-[var(--line)]">
               <div className="py-2.5 sm:px-3 first:sm:pl-0">
                 <div className="text-[10px] uppercase font-bold text-[var(--mu)]">Test Score</div>
                 <div className="text-lg font-extrabold tabular-nums text-[var(--acc)]">
@@ -668,7 +654,7 @@ export function DiagnosticWorkbenchCard({ onOpenHistory }: DiagnosticWorkbenchCa
                   {evaluation.stepResult.deviationPercentage}% vs normal
                 </div>
               </div>
-              <div className="py-2.5 sm:px-3">
+              <div className="py-2.5 sm:px-3 last:sm:pr-0">
                 <div className="text-[10px] uppercase font-bold text-[var(--mu)]">Strongest Step</div>
                 <div className="text-sm font-bold tabular-nums text-[var(--t)] mt-0.5">
                   {evaluation.peakMWh.toFixed(5)} mWh
@@ -676,13 +662,6 @@ export function DiagnosticWorkbenchCard({ onOpenHistory }: DiagnosticWorkbenchCa
                 <div className="text-[11px] text-[var(--mu)]">
                   {evaluation.sampleCount} reading{evaluation.sampleCount > 1 ? 's' : ''}
                 </div>
-              </div>
-              <div className="py-2.5 sm:px-3 last:sm:pr-0">
-                <div className="text-[10px] uppercase font-bold text-[var(--mu)]">Steadiness</div>
-                <div className="text-sm font-bold tabular-nums text-[var(--t)] mt-0.5">
-                  {evaluation.consistencyScore}%
-                </div>
-                <div className="text-[11px] text-[var(--mu)]">Step-to-step</div>
               </div>
             </div>
 

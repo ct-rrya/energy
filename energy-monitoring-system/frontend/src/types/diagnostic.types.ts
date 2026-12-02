@@ -206,7 +206,6 @@ export interface DiagnosticInsights {
   status: 'healthy' | 'degraded' | 'attention' | 'offline';
   scoreBreakdown: {
     harvesting: number;
-    consistency: number;
     telemetry: number;
   };
   pipelineStages: PipelineStage[];

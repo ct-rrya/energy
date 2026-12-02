@@ -148,7 +148,6 @@ export interface HealthCheckRunSummary {
   snapshot?: {
     healthScore: number;
     harvesting: number;
-    consistency: number;
     telemetry: number;
     driftPercent: number;
     hoursSinceLastReading: number | null;
